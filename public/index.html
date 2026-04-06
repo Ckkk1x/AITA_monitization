@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AITA — Модели монетизации</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#000;--d1:#222;--d2:#333;--t1:#FFF;--t2:#BBB;--blue:#0086CC;--green:#39B54A;--yellow:#FFD600;--red:#D62828;--f:'Golos Text',sans-serif}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg);color:var(--t1)}
+body{font-family:var(--f);font-size:16px;line-height:1.6;overflow-x:hidden}
+::-webkit-scrollbar{width:6px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--d2);border-radius:3px}
+
+/* Lang switcher */
+.lang-sw{position:fixed;top:1.5rem;left:1.5rem;z-index:101;display:flex;gap:4px;background:rgba(255,255,255,0.05);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:0.35rem 0.5rem}
+.lang-sw button{background:none;border:none;color:var(--t2);font-family:var(--f);font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:.25rem .5rem;border-radius:8px;cursor:pointer;transition:all .2s}
+.lang-sw button:hover{color:var(--t1)}
+.lang-sw button.on{background:rgba(0,134,204,0.2);color:var(--blue)}
+
+/* Hero */
+.hero{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:4rem 2rem;overflow:hidden}
+.hero::before{content:'';position:absolute;bottom:-20%;left:50%;transform:translateX(-50%);width:140%;height:60%;background:linear-gradient(90deg,#D62828 0%,#FFD600 33%,#39B54A 66%,#0086CC 100%);filter:blur(120px);opacity:.12;border-radius:50%;pointer-events:none}
+.hero-logo{width:180px;margin-bottom:2.5rem;opacity:0;animation:fu .8s ease forwards .2s}
+.hero h1{font-size:clamp(2.5rem,5vw,4rem);font-weight:800;letter-spacing:.06em;line-height:1.05;text-transform:uppercase;margin-bottom:1rem;opacity:0;animation:fu .8s ease forwards .4s}
+.hero-sub{font-size:1.15rem;color:var(--t2);max-width:750px;line-height:1.7;opacity:0;animation:fu .8s ease forwards .6s}
+.hero-sub strong{color:#fff}
+.hero-meta{margin-top:2rem;font-size:.75rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);opacity:0;animation:fu .8s ease forwards .8s}
+.hero-scroll{position:absolute;bottom:2.5rem;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--t2);opacity:0;animation:fu .8s ease forwards 1s}
+.hero-scroll::after{content:'';display:block;width:1px;height:40px;background:linear-gradient(to bottom,var(--blue),transparent);margin:.5rem auto 0;animation:sp 2s ease-in-out infinite}
+@keyframes sp{0%,100%{opacity:.3;transform:scaleY(.8)}50%{opacity:1;transform:scaleY(1)}}
+@keyframes fu{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+
+/* Nav */
+.nav-dots{position:fixed;right:1.5rem;top:50%;transform:translateY(-50%);z-index:100;display:flex;flex-direction:column;gap:.5rem}
+.nd{width:8px;height:8px;border-radius:50%;background:var(--d2);border:none;cursor:pointer;transition:all .3s;position:relative}
+.nd:hover,.nd.on{background:var(--blue);box-shadow:0 0 12px rgba(0,134,204,.4)}
+.nd::before{content:attr(data-label);position:absolute;right:20px;top:50%;transform:translateY(-50%);font-size:.6rem;font-weight:600;color:var(--t2);white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s}
+.nd:hover::before{opacity:1}
+
+/* Section */
+.sec{padding:5rem 2rem;max-width:1400px;margin:0 auto}
+.sh{text-align:center;margin-bottom:3.5rem}
+.sl{font-size:.7rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);margin-bottom:.75rem}
+.st{font-size:clamp(1.8rem,3.5vw,2.5rem);font-weight:700;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.sd{margin-top:1rem;font-size:1rem;color:var(--t2);max-width:700px;margin-left:auto;margin-right:auto}
+.dd{height:2px;background:linear-gradient(90deg,transparent 0%,#D62828 15%,#FFD600 35%,#39B54A 65%,#0086CC 85%,transparent 100%);margin:0 auto;max-width:600px;opacity:.5}
+
+/* Glass */
+.g{background:rgba(255,255,255,.03);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.06);border-radius:20px;transition:all .3s}
+.g:hover{border-color:rgba(255,255,255,.12)}
+
+/* Layers */
+.lg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.lc{padding:2rem;position:relative;overflow:hidden}
+.lc:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.lc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.la::before{background:var(--green)}.lb::before{background:var(--blue)}.lcc::before{background:var(--yellow)}.ld::before{background:var(--red)}
+.lb-tag{display:inline-block;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.3rem .8rem;border-radius:12px;margin-bottom:1rem}
+.la .lb-tag{background:rgba(57,181,74,.15);color:#39B54A}
+.lb .lb-tag{background:rgba(0,134,204,.15);color:#0086CC}
+.lcc .lb-tag{background:rgba(255,214,0,.15);color:#FFD600}
+.ld .lb-tag{background:rgba(214,40,40,.15);color:#D62828}
+.lt{font-size:1.25rem;font-weight:700;margin-bottom:.5rem}
+.ldesc{font-size:.9rem;color:var(--t2);margin-bottom:1.25rem;line-height:1.6}
+.li{list-style:none;display:flex;flex-direction:column;gap:.5rem}
+.li li{font-size:.85rem;color:var(--t2);padding-left:1.2rem;position:relative}
+.li li::before{content:'→';position:absolute;left:0;opacity:.5}
+
+/* Profiles */
+.pg{display:grid;grid-template-columns:repeat(auto-fit,minmax(420px,1fr));gap:1.5rem}
+.pc{padding:2rem;position:relative;overflow:hidden}
+.pc:hover{transform:translateY(-4px);box-shadow:0 20px 60px rgba(0,0,0,.3)}
+.pn{font-size:3.5rem;font-weight:800;line-height:1;opacity:.05;position:absolute;top:.75rem;right:1.5rem}
+.pi{width:48px;height:48px;border-radius:40%;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem}
+.pr{font-size:.65rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin-bottom:.3rem}
+.pnm{font-size:1.4rem;font-weight:700;margin-bottom:.25rem}
+.cn{font-size:.8rem;color:var(--blue);font-weight:600;margin-bottom:.75rem}
+.cn::before{content:'📄 '}
+.pdesc{font-size:.88rem;color:var(--t2);line-height:1.6;margin-bottom:1.25rem}
+
+/* Fees */
+.fg{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.25rem}
+.fi{background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.05);border-radius:12px;padding:.65rem .85rem}
+.fv{font-size:1.35rem;font-weight:800;line-height:1.1}
+.fl{font-size:.6rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--t2);margin-top:.15rem}
+.fw{grid-column:1/-1}
+
+/* Tiers */
+.trs{display:flex;flex-direction:column;gap:.35rem;margin-bottom:1rem}
+.tr{display:flex;align-items:center;gap:.6rem;font-size:.78rem;color:var(--t2)}
+.tb{font-size:.58rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:.15rem .5rem;border-radius:6px;min-width:48px;text-align:center;flex-shrink:0}
+.tf{background:rgba(57,181,74,.12);color:#39B54A}
+.t1{background:rgba(0,134,204,.12);color:#0086CC}
+.t2{background:rgba(255,214,0,.12);color:#FFD600}
+.t3{background:rgba(214,40,40,.12);color:#D62828}
+
+/* Trigger */
+.tt{display:inline-block;font-size:.68rem;font-weight:600;color:var(--yellow);background:rgba(255,214,0,.08);border:1px solid rgba(255,214,0,.15);border-radius:8px;padding:.2rem .6rem}
+
+/* Expand */
+.ex{margin-top:1rem;border-top:1px solid rgba(255,255,255,.06)}
+.eb{width:100%;background:none;border:none;color:var(--t2);font-family:var(--f);font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.75rem 0;cursor:pointer;display:flex;align-items:center;justify-content:space-between;transition:color .2s}
+.eb:hover{color:var(--t1)}
+.eb .ar{transition:transform .3s;font-size:.6rem}
+.eb.op .ar{transform:rotate(180deg)}
+.ec{max-height:0;overflow:hidden;transition:max-height .4s ease}
+.ec.op{max-height:3000px}
+.ei{padding:.75rem 0 .5rem}
+
+/* Steps */
+.ss{list-style:none;display:flex;flex-direction:column}
+.sp{display:flex;gap:.75rem;position:relative;padding-bottom:.85rem}
+.sp:last-child{padding-bottom:0}
+.sp::before{content:'';position:absolute;left:11px;top:24px;bottom:0;width:1px;background:rgba(255,255,255,.08)}
+.sp:last-child::before{display:none}
+.sn{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.6rem;font-weight:700;flex-shrink:0;position:relative;z-index:1}
+.stx{font-size:.8rem;color:var(--t2);line-height:1.5;padding-top:2px}
+.stx strong{color:var(--t1);font-weight:600}
+
+/* Detail rows */
+.dr{display:flex;gap:.5rem;margin-bottom:.4rem;font-size:.78rem}
+.dk{color:var(--t2);min-width:130px;flex-shrink:0;font-weight:500}
+.dv{color:var(--t1);font-weight:400}
+
+/* Expand label */
+.esl{font-size:.65rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-bottom:.6rem;margin-top:.75rem;padding-bottom:.3rem;border-bottom:1px solid rgba(255,255,255,.04)}
+
+/* Agent bar */
+.ab{display:flex;gap:2px;border-radius:8px;overflow:hidden}
+.as{flex:1;text-align:center;padding:.4rem .3rem;font-size:.65rem;font-weight:700}
+
+/* Revenue table */
+.tw{overflow-x:auto;border-radius:20px;border:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02)}
+table{width:100%;border-collapse:collapse;font-size:.82rem}
+thead th{font-size:.62rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);padding:.85rem 1rem;text-align:left;border-bottom:1px solid var(--d1);position:sticky;top:0;background:rgba(0,0,0,.95)}
+tbody td{padding:.7rem 1rem;border-bottom:1px solid rgba(255,255,255,.03);color:var(--t2);vertical-align:top}
+tbody tr:hover td{background:rgba(255,255,255,.02)}
+.cd{font-size:.72rem;font-weight:600;color:var(--blue)}
+.rt{font-weight:700;color:var(--t1)}
+.in{display:inline-block;font-size:.58rem;font-weight:700;padding:.12rem .4rem;border-radius:4px;background:rgba(57,181,74,.12);color:#39B54A}
+.out{display:inline-block;font-size:.58rem;font-weight:700;padding:.12rem .4rem;border-radius:4px;background:rgba(214,40,40,.12);color:#D62828}
+
+/* Waterfall */
+.wv{display:flex;align-items:stretch;gap:2px;height:80px;border-radius:12px;overflow:hidden;margin-bottom:2rem;max-width:800px;margin-left:auto;margin-right:auto}
+.wb{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:.5rem;transition:filter .3s}
+.wb:hover{filter:brightness(1.2)}
+.wp{font-size:1.5rem;font-weight:800}
+.wl{font-size:.58rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;margin-top:.2rem;opacity:.8}
+.wg{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;max-width:800px;margin:0 auto}
+.wc{padding:1.25rem}
+.wc h4{font-size:.68rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--t2);margin-bottom:.5rem}
+.wc p{font-size:.82rem;color:var(--t2);line-height:1.5}
+
+/* Vendor */
+.vg{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.5rem}
+.vc{padding:2rem;position:relative;overflow:hidden}
+.vc::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue)}
+.vc.v2::before{background:var(--green)}.vc.v3::before{background:var(--yellow)}
+
+/* Token */
+.ts{text-align:center;padding:5rem 2rem;position:relative;overflow:hidden}
+.ts::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(0,134,204,.06) 0%,transparent 70%);pointer-events:none}
+.tg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;max-width:1000px;margin:0 auto;text-align:left}
+.tc{padding:2rem}
+.tc h4{font-size:.95rem;font-weight:600;margin-bottom:.5rem}
+.tc p{font-size:.82rem;color:var(--t2);line-height:1.5}
+
+/* Footer */
+.ft{padding:3rem 2rem;text-align:center;border-top:1px solid var(--d1)}
+.ft svg{width:100px;margin-bottom:1rem}
+.ft p{font-size:.75rem;color:var(--t2)}
+
+/* Reveal */
+.rv{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}.rv.v{opacity:1;transform:translateY(0)}
+
+@media(max-width:900px){.pg,.lg,.vg{grid-template-columns:1fr}.nav-dots{display:none}.sec{padding:3.5rem 1.25rem}.lang-sw{top:1rem;left:1rem;padding:.3rem .4rem}}
+@media(max-width:500px){.fg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- LANG -->
+<div class="lang-sw"><button class="on" onclick="L('ru',this)">RU</button><button onclick="L('en',this)">EN</button><button onclick="L('es',this)">ES</button><button onclick="L('de',this)">DE</button><button onclick="L('ua',this)">UA</button></div>
+
+<!-- NAV -->
+<nav class="nav-dots">
+<button class="nd on" data-label="Обзор" data-nav="nav_overview" onclick="go('hero')"></button>
+<button class="nd" data-label="Архитектура" data-nav="nav_arch" onclick="go('arch')"></button>
+<button class="nd" data-label="Developer" data-nav="nav_p1" onclick="go('p1')"></button>
+<button class="nd" data-label="Investor" data-nav="nav_p2" onclick="go('p2')"></button>
+<button class="nd" data-label="EPC & DDT" data-nav="nav_p34" onclick="go('p34')"></button>
+<button class="nd" data-label="Lead & Agent" data-nav="nav_p56" onclick="go('p56')"></button>
+<button class="nd" data-label="Recruiter & Mktg" data-nav="nav_p78" onclick="go('p78')"></button>
+<button class="nd" data-label="Вендоры" data-nav="nav_v" onclick="go('vend')"></button>
+<button class="nd" data-label="Waterfall" data-nav="nav_w" onclick="go('wf')"></button>
+<button class="nd" data-label="Revenue" data-nav="nav_r" onclick="go('rev')"></button>
+<button class="nd" data-label="Token" data-nav="nav_t" onclick="go('tok')"></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<svg class="hero-logo" viewBox="0 0 1541.5 320.29" xmlns="http://www.w3.org/2000/svg"><path d="M0,320.29L231.02,0h66l231.02,320.29h-57.75l-49.5-73.4H107.26l-49.5,73.4H0ZM132.01,213.52h264.02L264.02,26.69l-132.01,186.83Z" fill="#fff"/><path d="M574.4,320.29V0h49.5v320.29h-49.5Z" fill="#fff"/><path d="M863.82,320.29V33.36h-198.01V0h445.53v33.36h-198.01v286.92h-49.5Z" fill="#fff"/><path d="M1013.46,320.29L1244.48,0h66l231.02,320.29h-57.75l-49.5-73.4h-313.52l-49.5,73.4h-57.75ZM1145.47,213.52h264.02l-132.01-186.83-132.01,186.83Z" fill="#fff"/></svg>
+<h1 data-t="hero_t">Модели<br>монетизации</h1>
+<p class="hero-sub" data-t="hero_s">Единая система монетизации экосистемы AITA: <strong>4 слоя</strong>, <strong>10 профилей</strong>, <strong>31 источник дохода</strong>, <strong>30 billing-кодов</strong>. Детальные контракты, сценарии реализации и этапы подписания.</p>
+<p class="hero-meta" data-t="hero_m">Corp OS · Мастер-документ v3.0 · Апрель 2026 · Конфиденциально</p>
+<div class="hero-scroll" data-t="scroll">Scroll</div>
+</section>
+<div class="dd"></div>
+
+<!-- 4 LAYERS -->
+<section class="sec" id="arch">
+<div class="sh rv"><p class="sl" data-t="a_l">§1 — Каркас монетизации</p><h2 class="st" data-t="a_t">4 слоя в одной системе</h2><p class="sd" data-t="a_d">Единый контур: контакты → проекты → документы → статусы → сделки → платежи → доказательная база</p></div>
+<div class="lg">
+<div class="lc g la rv"><span class="lb-tag" data-t="la_b">A — Free Core</span><h3 class="lt" data-t="la_t">Вход без трения</h3><p class="ldesc" data-t="la_d">Бесплатная зона для всех новых участников экосистемы.</p><ul class="li"><li data-t="la_1">Личный профиль и workspace</li><li data-t="la_2">CRM и чат</li><li data-t="la_3">2 проекта бесплатно (Developer)</li><li data-t="la_4">Базовый dataroom</li></ul></div>
+<div class="lc g lb rv"><span class="lb-tag" data-t="lb_b">B — SaaS</span><h3 class="lt" data-t="lb_t">Подписки и пакеты</h3><p class="ldesc" data-t="lb_d">Коммерческие пакеты для расширенного доступа к платформе.</p><ul class="li"><li data-t="lb_1">Developer: Commercial Packages (с 3-го проекта)</li><li data-t="lb_2">Investor: ISA Packages A / B / C / D</li><li data-t="lb_3">Pre-Sale Access: €500 invite-only</li></ul></div>
+<div class="lc g lcc rv"><span class="lb-tag" data-t="lc_b">C — Transactional</span><h3 class="lt" data-t="lc_t">Основная монетизация</h3><p class="ldesc" data-t="lc_d">Success fees, revenue share и комиссии от сделок.</p><ul class="li"><li data-t="lc_1">Developer: 2.7% CapEx / 5% Dev Stage</li><li data-t="lc_2">Investor ISA: 1.5% + ретейнер</li><li data-t="lc_3">Partner: 30–50% profit share</li><li data-t="lc_4">Vendor: 3–8% platform fee</li></ul></div>
+<div class="lc g ld rv"><span class="lb-tag" data-t="ld_b">D — Internal</span><h3 class="lt" data-t="ld_t">Corp OS — от результата</h3><p class="ldesc" data-t="ld_d">Внутренняя система распределения прибыли от сделок.</p><ul class="li"><li data-t="ld_1">AITA Retained: 50% Profit of the Deal</li><li data-t="ld_2">Team Profit Pool: 30% (self-governed)</li><li data-t="ld_3">Project Lead: 20% + участие в pool</li><li data-t="ld_4">Digital-Only: нет в AITA = невалидно</li></ul></div>
+</div>
+</section>
+<div class="dd"></div>
+
+<!-- PROFILE 1: DEVELOPER -->
+<section class="sec" id="p1">
+<div class="sh rv"><p class="sl" data-t="p1_l">Профиль 1 / 10</p><h2 class="st">Developer</h2><p class="sd" data-t="p1_sd">Supply-side актор — размещает энергетические проекты на платформе для привлечения инвесторов</p></div>
+<div class="pg"><div class="pc g rv">
+<span class="pn">01</span>
+<div class="pi" style="background:rgba(57,181,74,.15);color:#39B54A">⚡</div>
+<p class="pr" data-t="p1_r">Supply-side · Counterparty: AITA WORLD, S.L.</p>
+<h3 class="pnm">Developer</h3>
+<div class="cn" data-t="p1_cn">Cooperation Agreement (EN / UA)</div>
+<p class="pdesc" data-t="p1_d">Размещает проекты PV, BESS, hybrid, C&I, grid-scale. Бесплатно — до 2 проектов, далее — коммерческие пакеты + success fee при закрытии сделки.</p>
+<div class="fg"><div class="fi"><div class="fv" style="color:#39B54A">2.7%</div><div class="fl" data-t="p1_f1">Success Fee — CapEx Stage</div></div><div class="fi"><div class="fv" style="color:#39B54A">5%</div><div class="fl" data-t="p1_f2">Success Fee — Dev Stage</div></div></div>
+<div class="trs"><div class="tr"><span class="tb tf">Free</span><span data-t="p1_tf">2 проекта: basic card + 10 docs + limited pool</span></div><div class="tr"><span class="tb t1">Tier 1</span><span data-t="p1_t1">Full card + scoring + standard pool + analytics</span></div><div class="tr"><span class="tb t2">Tier 2</span><span data-t="p1_t2">+ Investor Advertising + Roadshow + Deal Tracking</span></div><div class="tr"><span class="tb t3">Tier 3</span><span data-t="p1_t3">Full Service + SPV + Financial Model Review + Priority</span></div></div>
+<div class="tt" data-t="p1_tr">Триггер: Definitive agreements signed / consideration received</div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p1_ob">Онбординг и этапы до подписания</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<p class="esl" style="color:#39B54A" data-t="onb_title">Пошаговый онбординг</p>
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">1</span><span class="stx" data-t="p1_s1"><strong>Подписание NDA</strong> — обязательный первый шаг</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">2</span><span class="stx" data-t="p1_s2"><strong>Подписание Cooperation Agreement</strong> — основной договор с AITA WORLD, S.L.</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">3</span><span class="stx" data-t="p1_s3"><strong>Активация Free Listing</strong> — до 2 проектов бесплатно</span></li></ol>
+<p class="esl" style="color:#39B54A" data-t="ct_title">Условия контракта</p>
+<div class="dr"><span class="dk" data-t="k_term">Срок:</span><span class="dv" data-t="p1_term">12 месяцев, авто-продление</span></div>
+<div class="dr"><span class="dk" data-t="k_nc">Non-circumvention:</span><span class="dv" data-t="p1_nc">24 месяца после последнего введения</span></div>
+<div class="dr"><span class="dk" data-t="k_ex">Exclusivity:</span><span class="dv" data-t="p1_ex">Только после подписания LOI с инвестором AITA</span></div>
+<div class="dr"><span class="dk" data-t="k_lc">Liability Cap:</span><span class="dv" data-t="p1_lc">Fees за последние 6 мес. по конкретному проекту</span></div>
+<div class="dr"><span class="dk" data-t="k_eq">Equity Option (§10):</span><span class="dv" data-t="p1_eq">AITA может получить equity/profit share за SPV, permitting, TEO, fin. modelling</span></div>
+<div class="dr"><span class="dk" data-t="k_jur">Право / арбитраж:</span><span class="dv" data-t="p1_jur">Испания / CAM Madrid</span></div>
+</div></div></div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p1_sc">Сценарий реализации (Deal Flow)</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">1</span><span class="stx" data-t="p1_d1"><strong>Submit Project</strong> — загрузка проекта → статус Draft → верификация AITA</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">2</span><span class="stx" data-t="p1_d2"><strong>Verified → Published</strong> — проект публикуется для инвесторов</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">3</span><span class="stx" data-t="p1_d3"><strong>Matchmaking</strong> — AITA соединяет с инвесторами, EPC, suppliers</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">4</span><span class="stx" data-t="p1_d4"><strong>LOI подписан</strong> → эксклюзивность. CapEx (2.7%) или Dev (5%)</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">5</span><span class="stx" data-t="p1_d5"><strong>Due Diligence</strong> — Deal Room, SPV, финансовая модель, EPC тендер</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">6</span><span class="stx" data-t="p1_d6"><strong>Closing</strong> → Success Fee оплата в течение 10 рабочих дней</span></li></ol>
+<p class="esl" style="color:#39B54A" data-t="p1_cl">Классификация стадий</p>
+<div class="dr"><span class="dk">CapEx Stage:</span><span class="dv" data-t="p1_capex">RTB достигнут, permits + grid + land secured, FID, EPC в тендере → 2.7%</span></div>
+<div class="dr"><span class="dk">Dev Stage:</span><span class="dv" data-t="p1_dev">Pre-RTB, permits in progress, no FID, RTB 12+ мес. → 5%</span></div>
+<div class="dr"><span class="dk" data-t="p1_disp_k">Спор по стадии:</span><span class="dv" data-t="p1_disp_v">Developer декларирует; AITA может оспорить по §8.5</span></div>
+</div></div></div>
+</div></div>
+</section><div class="dd"></div>
+
+<!-- PROFILE 2: INVESTOR -->
+<section class="sec" id="p2">
+<div class="sh rv"><p class="sl" data-t="p2_l">Профиль 2 / 10</p><h2 class="st">Investor</h2><p class="sd" data-t="p2_sd">Demand-side актор — доступ к верифицированным проектам для формирования портфеля</p></div>
+<div class="pg"><div class="pc g rv">
+<span class="pn">02</span>
+<div class="pi" style="background:rgba(0,134,204,.15);color:#0086CC">💰</div>
+<p class="pr" data-t="p2_r">Demand-side · Counterparty: AITA WORLD, S.L.</p>
+<h3 class="pnm">Investor</h3>
+<div class="cn" data-t="p2_cn">Investor Services Agreement — ISA (EN / UA / ES)</div>
+<p class="pdesc" data-t="p2_d">Доступ к верифицированным проектам. 4 пакета услуг: matching, advisory retainer, co-investment, compliance screening.</p>
+<div class="fg"><div class="fi"><div class="fv" style="color:#0086CC">1.5%</div><div class="fl" data-t="p2_f1">Pkg A — Matching Fee</div></div><div class="fi"><div class="fv" style="color:#0086CC">€4K</div><div class="fl" data-t="p2_f2">Pkg B — /мес retainer</div></div><div class="fi"><div class="fv" style="color:#0086CC">10%</div><div class="fl" data-t="p2_f3">Pkg C — Mgmt Fee</div></div><div class="fi"><div class="fv" style="color:#0086CC">$15</div><div class="fl" data-t="p2_f4">Pkg D — /проект screening</div></div></div>
+<div class="tt" data-t="p2_tr">Триггер: Binding docs / capital transfer / retainer / screening delivery</div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p2_ob">Онбординг и этапы до подписания</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<p class="esl" style="color:#0086CC" data-t="onb_title">Пошаговый онбординг</p>
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">1</span><span class="stx" data-t="p2_s1"><strong>Подписание NDA</strong></span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">2</span><span class="stx" data-t="p2_s2"><strong>Подписание ISA</strong> — Investor Services Agreement</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">3</span><span class="stx" data-t="p2_s3"><strong>Выбор пакета</strong> — A / B / C / D</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">4</span><span class="stx" data-t="p2_s4"><strong>Активация профиля</strong> на AITA Platform</span></li></ol>
+<p class="esl" style="color:#0086CC" data-t="ct_title">Условия контракта</p>
+<div class="dr"><span class="dk" data-t="k_term">Срок:</span><span class="dv" data-t="p2_term">12 месяцев, авто-продление</span></div>
+<div class="dr"><span class="dk" data-t="k_nc">Non-circumvention:</span><span class="dv" data-t="p2_nc">12 месяцев после последнего контакта</span></div>
+<div class="dr"><span class="dk">No-double:</span><span class="dv" data-t="p2_nd">ISA fees не стакаются с Cooperation Agreement fees</span></div>
+<div class="dr"><span class="dk" data-t="k_jur">Право / арбитраж:</span><span class="dv" data-t="p2_jur">Испания / CAM Madrid</span></div>
+</div></div></div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p2_sc">Сценарий реализации (Investment Flow)</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">1</span><span class="stx" data-t="p2_d1"><strong>Выбор пакета ISA</strong> — объём сервисов и fee-модель</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">2</span><span class="stx" data-t="p2_d2"><strong>Project Discovery</strong> — фильтрация по стадии, географии, ticket size</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">3</span><span class="stx" data-t="p2_d3"><strong>Baseline Audit</strong> — data room, legal status, technical summary, financial overview</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">4</span><span class="stx" data-t="p2_d4"><strong>Deal Tracking</strong> — LOI → Term Sheet → Due Diligence → Closing</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">5</span><span class="stx" data-t="p2_d5"><strong>Legal Coordination</strong> — AITA координирует legal workflow</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">6</span><span class="stx" data-t="p2_d6"><strong>Closing</strong> → fee event: 1.5% Pkg A / 1% Pkg B / 10% Pkg C</span></li></ol>
+<p class="esl" style="color:#0086CC" data-t="p2_pkg">Детали пакетов</p>
+<div class="dr"><span class="dk">Pkg A:</span><span class="dv" data-t="p2_pa">1.5% × Investment Amount (earliest of binding docs OR 1st capital transfer)</span></div>
+<div class="dr"><span class="dk">Pkg B:</span><span class="dv" data-t="p2_pb">€4K/мес (20 часов) + 1% closing + 0.4% gross platform txn</span></div>
+<div class="dr"><span class="dk">Pkg C:</span><span class="dv" data-t="p2_pc">10% management fee per Term Sheet (no closing = no fee)</span></div>
+<div class="dr"><span class="dk">Pkg D:</span><span class="dv" data-t="p2_pd">$15/проект — AML/KYC + sanctions + bank readiness</span></div>
+</div></div></div>
+</div></div>
+</section><div class="dd"></div>
+
+<!-- PROFILES 3–4 -->
+<section class="sec" id="p34">
+<div class="sh rv"><p class="sl" data-t="p34_l">Профили 3–4</p><h2 class="st" data-t="p34_t">EPC Partner & Deal Delivery Team</h2></div>
+<div class="pg">
+<!-- P3: EPC -->
+<div class="pc g rv">
+<span class="pn">03</span>
+<div class="pi" style="background:rgba(255,214,0,.15);color:#FFD600">🏗️</div>
+<p class="pr" data-t="p3_r">Service-side · Counterparty: AITA WORLD, S.L.</p>
+<h3 class="pnm">EPC Partner</h3>
+<div class="cn" data-t="p3_cn">Partnership Agreement (EPC Partners)</div>
+<p class="pdesc" data-t="p3_d">EPC-подрядчики получают лиды, тендеры, доступ к маркетплейсу оборудования. Revenue share по вертикалям.</p>
+<div class="fg"><div class="fi"><div class="fv" style="color:#FFD600">50%</div><div class="fl" data-t="p3_f1">Lead In Vertical</div></div><div class="fi"><div class="fv" style="color:#FFD600">30%</div><div class="fl" data-t="p3_f2">Lead Outside</div></div><div class="fi"><div class="fv" style="color:#FFD600">50/50</div><div class="fl" data-t="p3_f3">EPC Works Margin</div></div><div class="fi"><div class="fv" style="color:#FFD600">1.5%</div><div class="fl" data-t="p3_f4">Own Project Fee</div></div></div>
+<div class="tt" data-t="p3_tr">Триггер: Payment confirmed / binding deal agreement</div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p3_ob">Онбординг и этапы до подписания</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">1</span><span class="stx" data-t="p3_s1"><strong>Подписание NDA</strong></span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">2</span><span class="stx" data-t="p3_s2"><strong>Подписание Partnership Agreement</strong></span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">3</span><span class="stx" data-t="p3_s3"><strong>Активация Partner Profile</strong> + Partner Dashboard</span></li></ol>
+<div class="dr"><span class="dk" data-t="k_term">Срок:</span><span class="dv" data-t="p3_term">12 месяцев, авто-продление</span></div>
+<div class="dr"><span class="dk" data-t="p3_ck">Изменение условий:</span><span class="dv" data-t="p3_cv">AITA: 50-дневное уведомление</span></div>
+<div class="dr"><span class="dk">Lead Protection:</span><span class="dv" data-t="p3_lp">90-дневное окно защиты лида</span></div>
+<div class="dr"><span class="dk">Open-book:</span><span class="dv" data-t="p3_ob2">+9% works / +4% equipment нормы</span></div>
+<div class="dr"><span class="dk" data-t="k_jur">Право / арбитраж:</span><span class="dv" data-t="p3_jur">Испания / CAM Madrid</span></div>
+</div></div></div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p3_sc">Сценарий реализации</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">1</span><span class="stx" data-t="p3_d1"><strong>Lead Distribution</strong> — AITA назначает лиды по capability, географии, вертикали</span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">2</span><span class="stx" data-t="p3_d2"><strong>Equipment Marketplace</strong> — листинг оборудования (solar, BESS, industrial)</span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">3</span><span class="stx" data-t="p3_d3"><strong>Works / EPC Sales</strong> — AITA продаёт EPC/works; 50/50 profit split</span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">4</span><span class="stx" data-t="p3_d4"><strong>Procurement</strong> — multi-vendor tendering (min 3 bidders), open-book</span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">5</span><span class="stx" data-t="p3_d5"><strong>Settlement</strong> — monthly statements, commission tracker</span></li></ol>
+</div></div></div>
+</div>
+
+<!-- P4: DDT -->
+<div class="pc g rv">
+<span class="pn">04</span>
+<div class="pi" style="background:rgba(214,40,40,.15);color:#D62828">📋</div>
+<p class="pr" data-t="p4_r">Internal · Counterparty: AITA WORLD, S.L.</p>
+<h3 class="pnm">Deal Delivery Team</h3>
+<div class="cn" data-t="p4_cn">Deal Delivery Team Agreement (EN / UA)</div>
+<p class="pdesc" data-t="p4_d">Tier-1 провайдеры (финансовые, юридические, технические) сопровождают проекты. 30% Team Pool от прибыли сделки.</p>
+<div class="fg"><div class="fi"><div class="fv" style="color:#D62828">30%</div><div class="fl" data-t="p4_f1">Team Profit Pool</div></div><div class="fi"><div class="fv" style="color:#D62828">50%</div><div class="fl" data-t="p4_f2">AITA Retained</div></div></div>
+<div class="tt" data-t="p4_tr">Триггер: Profit realized — no closing = no payment</div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p4_ob">Онбординг и этапы до подписания</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">1</span><span class="stx" data-t="p4_s1"><strong>Номинация</strong> от AITA management</span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">2</span><span class="stx" data-t="p4_s2"><strong>NDA + Team Agreement</strong></span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">3</span><span class="stx" data-t="p4_s3"><strong>Назначение на сделки</strong> через AITA Platform</span></li></ol>
+<div class="dr"><span class="dk" data-t="k_term">Срок:</span><span class="dv" data-t="p4_term">Per deal / project</span></div>
+<div class="dr"><span class="dk">Non-compete:</span><span class="dv" data-t="p4_nc">5 лет после выхода из команды</span></div>
+<div class="dr"><span class="dk">Breach:</span><span class="dv" data-t="p4_br">Immediate termination + forfeiture of pending payments</span></div>
+<div class="dr"><span class="dk">Approval Gates:</span><span class="dv" data-t="p4_ag">Все обязательства через Founder/CEO approval</span></div>
+<div class="dr"><span class="dk">Digital-Only:</span><span class="dv" data-t="p4_do">Off-platform = не создаёт обязательств</span></div>
+</div></div></div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p4_sc">Сценарий реализации</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">1</span><span class="stx" data-t="p4_d1"><strong>Deal Structuring</strong> — Deal Room: переговоры, agenda, contracts</span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">2</span><span class="stx" data-t="p4_d2"><strong>SPV & Finance</strong> — SPV, financial model, PPA logic, тендеринг</span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">3</span><span class="stx" data-t="p4_d3"><strong>Permitting & Engineering</strong> — TEO, feasibility</span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">4</span><span class="stx" data-t="p4_d4"><strong>Procurement</strong> — open-book, multi-vendor (min 3)</span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">5</span><span class="stx" data-t="p4_d5"><strong>Closing</strong> — settlement waterfall, Evidence Ledger</span></li></ol>
+</div></div></div>
+</div>
+</div>
+</section><div class="dd"></div>
+
+<!-- PROFILES 5–6 -->
+<section class="sec" id="p56">
+<div class="sh rv"><p class="sl" data-t="p56_l">Профили 5–6</p><h2 class="st" data-t="p56_t">Project Lead & Sales Agent</h2></div>
+<div class="pg">
+<!-- P5 -->
+<div class="pc g rv">
+<span class="pn">05</span>
+<div class="pi" style="background:rgba(0,134,204,.15);color:#0086CC">🎯</div>
+<p class="pr" data-t="p5_r">Internal · Counterparty: AITA WORLD, S.L.</p>
+<h3 class="pnm">Project Lead</h3>
+<div class="cn" data-t="p5_cn">Deal Execution Agreement — Project Lead (EN / UA)</div>
+<p class="pdesc" data-t="p5_d">Внутренний лидер кейса end-to-end. 20% Profit of the Deal + участие в 30% Team Pool.</p>
+<div class="fg"><div class="fi"><div class="fv" style="color:#0086CC">20%</div><div class="fl" data-t="p5_f1">Lead Success Fee</div></div><div class="fi"><div class="fv" style="color:#0086CC">+30%</div><div class="fl" data-t="p5_f2">Team Pool (pro-rata)</div></div></div>
+<div class="tt" data-t="p5_tr">Триггер: DoD + Profit realized + Digital-Only validation</div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p5_ob">Онбординг и этапы до подписания</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">1</span><span class="stx" data-t="p5_s1"><strong>Номинация AITA</strong> — Lead не может назначить себя сам</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">2</span><span class="stx" data-t="p5_s2"><strong>Подписание Deal Execution Agreement</strong></span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">3</span><span class="stx" data-t="p5_s3"><strong>Вся активность — через AITA Platform</strong></span></li></ol>
+<div class="dr"><span class="dk" data-t="k_term">Срок:</span><span class="dv" data-t="p5_term">Per deal, до closing или termination</span></div>
+<div class="dr"><span class="dk">Non-compete:</span><span class="dv" data-t="p5_nc">5 лет (breach = forfeiture + damages)</span></div>
+<div class="dr"><span class="dk">Reserve:</span><span class="dv" data-t="p5_res">До 10% удерживается 90–180 дней</span></div>
+<div class="dr"><span class="dk">Advisory:</span><span class="dv" data-t="p5_adv">Min 45 мин/день, response в 4 бизнес-часа</span></div>
+<div class="dr"><span class="dk">Next Case:</span><span class="dv" data-t="p5_next">Успешный Lead → приоритет на следующую сделку</span></div>
+</div></div></div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p5_sc">Сценарий реализации</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">1</span><span class="stx" data-t="p5_d1"><strong>Deal Leadership</strong> — agenda, timelines, координация</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">2</span><span class="stx" data-t="p5_d2"><strong>Team Management</strong> — задачи Delivery Team</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">3</span><span class="stx" data-t="p5_d3"><strong>Negotiation</strong> — developer, investor, EPC, legal</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">4</span><span class="stx" data-t="p5_d4"><strong>Documentation</strong> — term sheets, SPV, EPC contracts, fin. models</span></li><li class="sp"><span class="sn" style="background:rgba(0,134,204,.15);color:#0086CC">5</span><span class="stx" data-t="p5_d5"><strong>Risk & Closing</strong> — escalation, fund flows, Evidence Ledger</span></li></ol>
+</div></div></div>
+</div>
+
+<!-- P6: AGENT -->
+<div class="pc g rv">
+<span class="pn">06</span>
+<div class="pi" style="background:rgba(57,181,74,.15);color:#39B54A">📡</div>
+<p class="pr" data-t="p6_r">External · Counterparty: AITA WORLD, S.L.</p>
+<h3 class="pnm">Sales Agent</h3>
+<div class="cn" data-t="p6_cn">Agent Agreement — Sales Agent (EN / UA)</div>
+<p class="pdesc" data-t="p6_d">Находит B2B-покупателей, согласовывает Client Price ≥ Strike Price. Прогрессивная комиссия. AITA всегда 20%.</p>
+<div class="fg"><div class="fi fw" style="padding:.5rem"><div class="ab"><div class="as" style="background:rgba(57,181,74,.15);color:#39B54A">L1: 30%<br><span style="font-weight:400;font-size:.55rem">€0–15K</span></div><div class="as" style="background:rgba(0,134,204,.15);color:#0086CC">L2: 45%<br><span style="font-weight:400;font-size:.55rem">€15–50K</span></div><div class="as" style="background:rgba(255,214,0,.15);color:#FFD600">L3: 60%<br><span style="font-weight:400;font-size:.55rem">€50K+</span></div></div></div></div>
+<p style="font-size:.78rem;color:var(--t2)" data-t="p6_note">AITA: <strong style="color:#fff">20% маржи</strong> (всегда). Рекрутер: 50→35→20%.</p>
+<div class="tt" style="margin-top:.75rem" data-t="p6_tr">Триггер: Confirmed Transaction</div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p6_ob">Онбординг и этапы до подписания</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">1</span><span class="stx" data-t="p6_s1"><strong>Рекрутинг</strong> — через Recruiter или AITA</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">2</span><span class="stx" data-t="p6_s2"><strong>Подписание Agent Agreement</strong></span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">3</span><span class="stx" data-t="p6_s3"><strong>Доступ к Telegram-боту</strong> и каталогу</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">4</span><span class="stx" data-t="p6_s4"><strong>Start Level 1</strong> — автоапгрейд по обороту</span></li></ol>
+<div class="dr"><span class="dk" data-t="k_term">Срок:</span><span class="dv" data-t="p6_term">1 год, авто-продление</span></div>
+<div class="dr"><span class="dk" data-t="k_nc">Anti-circumvention:</span><span class="dv" data-t="p6_ac">12 мес. (breach = forfeiture + penalty)</span></div>
+<div class="dr"><span class="dk" data-t="k_ex">Exclusivity:</span><span class="dv" data-t="p6_ex">Non-exclusive; AITA goods — только через AITA</span></div>
+<div class="dr"><span class="dk">Level Reset:</span><span class="dv" data-t="p6_lr">Оборот ниже порога 3 мес. подряд</span></div>
+</div></div></div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p6_sc">Сценарий реализации (Transaction Flow)</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">1</span><span class="stx" data-t="p6_d1"><strong>Идентификация B2B-покупателя</strong> из каталога AITA</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">2</span><span class="stx" data-t="p6_d2"><strong>Запрос в AITA</strong> через Telegram-бот</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">3</span><span class="stx" data-t="p6_d3"><strong>AITA → Strike Price</strong> + условия доставки</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">4</span><span class="stx" data-t="p6_d4"><strong>Agent → Client Price</strong> (≥ Strike) → подтверждение</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">5</span><span class="stx" data-t="p6_d5"><strong>AITA closes</strong> — invoice, logistics, warranty</span></li><li class="sp"><span class="sn" style="background:rgba(57,181,74,.15);color:#39B54A">6</span><span class="stx" data-t="p6_d6"><strong>Confirmed Transaction</strong> → auto payout</span></li></ol>
+</div></div></div>
+</div>
+</div>
+</section><div class="dd"></div>
+
+<!-- PROFILES 7–8 -->
+<section class="sec" id="p78">
+<div class="sh rv"><p class="sl" data-t="p78_l">Профили 7–8</p><h2 class="st" data-t="p78_t">Recruiter & Marketing Client</h2></div>
+<div class="pg">
+<!-- P7 -->
+<div class="pc g rv">
+<span class="pn">07</span>
+<div class="pi" style="background:rgba(255,214,0,.15);color:#FFD600">🤝</div>
+<p class="pr" data-t="p7_r">External · Counterparty: AITA WORLD, S.L.</p>
+<h3 class="pnm">Recruiter</h3>
+<div class="cn" data-t="p7_cn">Partner Agreement — Recruiter (EN / UA)</div>
+<p class="pdesc" data-t="p7_d">Строит агентскую сеть → пассивный доход от каждой транзакции каждого агента. Dual role: может быть и агентом.</p>
+<div class="fg"><div class="fi"><div class="fv" style="color:#FFD600">50%</div><div class="fl" data-t="p7_f1">Max share (L1 agents)</div></div><div class="fi"><div class="fv" style="color:#FFD600">35%</div><div class="fl" data-t="p7_f2">Max share (L2)</div></div><div class="fi"><div class="fv" style="color:#FFD600">20%</div><div class="fl" data-t="p7_f3">Max share (L3)</div></div><div class="fi"><div class="fv" style="color:#FFD600">20%</div><div class="fl" data-t="p7_f4">AITA — всегда</div></div></div>
+<div class="tt" data-t="p7_tr">Триггер: Confirmed Transaction агента в сети</div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p7_ob">Онбординг и этапы до подписания</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">1</span><span class="stx" data-t="p7_s1"><strong>Подписание Partner Agreement</strong> (Recruiter)</span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">2</span><span class="stx" data-t="p7_s2"><strong>Активация 3 агентов</strong> → Team Builder status</span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">3</span><span class="stx" data-t="p7_s3"><strong>Network Dashboard</strong> — управление сетью</span></li></ol>
+<div class="dr"><span class="dk" data-t="k_term">Срок:</span><span class="dv" data-t="p7_term">1 год, авто-продление</span></div>
+<div class="dr"><span class="dk">Anti-poaching:</span><span class="dv" data-t="p7_ap">Запрет переманивания агентов на конкурентов</span></div>
+<div class="dr"><span class="dk">Network Cap:</span><span class="dv" data-t="p7_cap">Без ограничений</span></div>
+<div class="dr"><span class="dk">Dual Role:</span><span class="dv" data-t="p7_dual">Может быть Sales Agent одновременно</span></div>
+</div></div></div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p7_sc">Сценарий (Passive Income)</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">1</span><span class="stx" data-t="p7_d1"><strong>Рекрутирование агентов</strong> — invite links, training</span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">2</span><span class="stx" data-t="p7_d2"><strong>Агенты продают</strong> → passive income</span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">3</span><span class="stx" data-t="p7_d3"><strong>Автоматический расчёт</strong> — per agent per deal, monthly settlement</span></li><li class="sp"><span class="sn" style="background:rgba(255,214,0,.15);color:#FFD600">4</span><span class="stx" data-t="p7_d4"><strong>Масштабирование</strong> — top agents → sub-recruiters</span></li></ol>
+<div class="dr"><span class="dk" data-t="p7_ex_k">Пример:</span><span class="dv" data-t="p7_ex_v">10 агентов × €20K/мес → ≈ €5 265/мес passive income</span></div>
+</div></div></div>
+</div>
+
+<!-- P8 -->
+<div class="pc g rv">
+<span class="pn">08</span>
+<div class="pi" style="background:rgba(214,40,40,.15);color:#D62828">📣</div>
+<p class="pr" data-t="p8_r">External · Counterparty: AITA WORLD, S.L.</p>
+<h3 class="pnm">Marketing Client</h3>
+<div class="cn" data-t="p8_cn">Marketing Services Agreement + Service Order (Annex)</div>
+<p class="pdesc" data-t="p8_d">Пайевой взнос в Marketing Pool → участие в распределении входящих лидов по Allocation Policy.</p>
+<div class="fg"><div class="fi"><div class="fv" style="color:#D62828">Pool</div><div class="fl" data-t="p8_f1">Пайевой взнос</div></div><div class="fi"><div class="fv" style="color:#D62828">1.5%</div><div class="fl" data-t="p8_f2">Success Fee (опц.)</div></div></div>
+<div class="tt" data-t="p8_tr">Триггер: Оплата взноса / closed deal</div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p8_ob">Онбординг и этапы до подписания</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">1</span><span class="stx" data-t="p8_s1"><strong>Подписание Marketing Services Agreement</strong></span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">2</span><span class="stx" data-t="p8_s2"><strong>Service Order (Annex)</strong> — market, budget, campaign period</span></li></ol>
+<div class="dr"><span class="dk" data-t="k_term">Срок:</span><span class="dv" data-t="p8_term">Min 3 месяца, авто-продление</span></div>
+<div class="dr"><span class="dk" data-t="p8_mk">Модель:</span><span class="dv" data-t="p8_mv">Pool model + Allocation Policy</span></div>
+<div class="dr"><span class="dk">FF:</span><span class="dv" data-t="p8_ff">disable_landing_pages — LaaS устарела</span></div>
+</div></div></div>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="p8_sc">Сценарий (Marketing Funnel)</span> <span class="ar">▼</span></button><div class="ec"><div class="ei">
+<ol class="ss"><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">1</span><span class="stx" data-t="p8_d1"><strong>Оплата взноса в Pool</strong> → статус активен</span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">2</span><span class="stx" data-t="p8_d2"><strong>AITA Campaigns</strong> — Google / Facebook / Instagram</span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">3</span><span class="stx" data-t="p8_d3"><strong>Lead Allocation</strong> — по Allocation Policy</span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">4</span><span class="stx" data-t="p8_d4"><strong>Client closes deal</strong></span></li><li class="sp"><span class="sn" style="background:rgba(214,40,40,.15);color:#D62828">5</span><span class="stx" data-t="p8_d5"><strong>Success Fee 1.5%</strong> (опционально)</span></li></ol>
+</div></div></div>
+</div>
+</div>
+</section><div class="dd"></div>
+
+<!-- VENDORS 9–10 -->
+<section class="sec" id="vend">
+<div class="sh rv"><p class="sl" data-t="v_l">Профили 9–10</p><h2 class="st" data-t="v_t">Вендоры и оборудование</h2><p class="sd" data-t="v_d">Supply chain через платформу: от каталога до стратегического партнёрства</p></div>
+<div class="vg">
+<div class="vc g rv"><span class="lb-tag" style="background:rgba(0,134,204,.15);color:#0086CC" data-t="v1_b">L1 — Vendor Access Agreement</span><h3 class="lt" style="margin-top:1rem" data-t="v1_t">Каталог и спотовые заказы</h3><div class="fg" style="margin-top:1rem"><div class="fi"><div class="fv" style="color:#0086CC">3–8%</div><div class="fl">Platform Fee</div></div><div class="fi"><div class="fv" style="color:#0086CC">+1%</div><div class="fl">Special Production</div></div></div><p class="ldesc" data-t="v1_d">Listing бесплатно. Комиссия при settlement. Vendor Rating → тир (3–8%), routing priority.</p>
+<div class="ex"><button class="eb" onclick="tog(this)"><span data-t="v1_det">Детали контракта</span> <span class="ar">▼</span></button><div class="ec"><div class="ei"><div class="dr"><span class="dk" data-t="k_nc">Non-circumvention:</span><span class="dv" data-t="v1_nc">24 мес. (AITA Leads + Registered Users)</span></div><div class="dr"><span class="dk">Circumvention:</span><span class="dv" data-t="v1_ci">Material breach → immediate termination</span></div><div class="dr"><span class="dk">Payment:</span><span class="dv" data-t="v1_pay">Все заказы — только через AITA Platform (§12)</span></div></div></div></div>
+</div>
+<div class="vc g v2 rv"><span class="lb-tag" style="background:rgba(57,181,74,.15);color:#39B54A" data-t="v2_b">L2 — Supply Framework Agreement</span><h3 class="lt" style="margin-top:1rem" data-t="v2_t">PO + агрегация + SLA</h3><div class="fg" style="margin-top:1rem"><div class="fi"><div class="fv" style="color:#39B54A">3–8%</div><div class="fl">Platform Fee</div></div><div class="fi"><div class="fv" style="color:#39B54A">+1.65%</div><div class="fl">Logistics Add-On</div></div></div><p class="ldesc" data-t="v2_d">PO/Call-off workflow. Auto-tracking. SLA fast-track. Settlement + payout.</p></div>
+<div class="vc g v3 rv"><span class="lb-tag" style="background:rgba(255,214,0,.15);color:#FFD600" data-t="v3_b">L3 — Strategic Vendor Program</span><h3 class="lt" style="margin-top:1rem" data-t="v3_t">Vendor Program Modules</h3><div class="fg" style="margin-top:1rem"><div class="fi"><div class="fv" style="color:#FFD600">A</div><div class="fl">Deferred Supply</div></div><div class="fi"><div class="fv" style="color:#FFD600">B</div><div class="fl">Vendor Financing</div></div><div class="fi fw"><div class="fv" style="color:#FFD600">C</div><div class="fl">NewCo Participation</div></div></div><p class="ldesc" data-t="v3_d">Только по RTB Gate + подписанному Annex. Без gate — нет обязательств (§6–7).</p></div>
+</div>
+<div style="margin-top:1.5rem"><div class="pc g rv" style="max-width:600px;margin:0 auto">
+<span class="pn">10</span>
+<div class="pi" style="background:rgba(0,134,204,.15);color:#0086CC">📦</div>
+<p class="pr">Profile 10 · AITA as Seller</p>
+<h3 class="pnm">Equipment Client</h3>
+<div class="cn" data-t="p10_cn">Equipment Supply Framework Agreement</div>
+<p class="pdesc" data-t="p10_d">AITA как Seller/Supplier. Рамочный договор + Annexes на каждую поставку. Margin включён в цену.</p>
+<div class="fg"><div class="fi"><div class="fv" style="color:#0086CC">Margin</div><div class="fl" data-t="p10_f1">Включён в цену</div></div><div class="fi"><div class="fv" style="color:#0086CC">Fee</div><div class="fl" data-t="p10_f2">Engineering Visit</div></div></div>
+</div></div>
+</section><div class="dd"></div>
+
+<!-- WATERFALL -->
+<section class="sec" id="wf">
+<div class="sh rv"><p class="sl" data-t="w_l">§8 — Billing Policy</p><h2 class="st" data-t="w_t">Waterfall: Profit of the Deal</h2></div>
+<div class="wv rv">
+<div class="wb" style="flex:5;background:rgba(0,134,204,.25);color:#0086CC"><span class="wp">50%</span><span class="wl">AITA Retained</span></div>
+<div class="wb" style="flex:3;background:rgba(57,181,74,.25);color:#39B54A"><span class="wp">30%</span><span class="wl">Team Pool</span></div>
+<div class="wb" style="flex:2;background:rgba(255,214,0,.25);color:#FFD600"><span class="wp">20%</span><span class="wl">Project Lead</span></div>
+</div>
+<div class="wg rv">
+<div class="wc g"><h4 data-t="w_h1">Reserve</h4><p data-t="w_p1">До 10% выплаты Project Lead удерживается 90–180 дней (proof of delivery).</p></div>
+<div class="wc g"><h4 data-t="w_h2">Anti-Double</h4><p data-t="w_p2">Один сервис = один fee. Разные контрагенты могут зарабатывать на одной сделке.</p></div>
+<div class="wc g"><h4 data-t="w_h3">Digital-Only</h4><p data-t="w_p3">Не в AITA = «неверифицируемо» → может не оплачиваться.</p></div>
+<div class="wc g"><h4 data-t="w_h4">Лимит для физлиц</h4><p data-t="w_p4">Max 2 выплаты без BUSINESS_VERIFIED → авто upgrade_to_business_required.</p></div>
+</div>
+</section><div class="dd"></div>
+
+<!-- REVENUE MATRIX -->
+<section class="sec" id="rev">
+<div class="sh rv"><p class="sl" data-t="r_l">§3 + §7 — Billing Events & Revenue</p><h2 class="st" data-t="r_t">Revenue Matrix</h2></div>
+<div class="tw rv"><table>
+<thead><tr><th data-t="th_code">Код</th><th data-t="th_prof">Профиль</th><th>Flow</th><th data-t="th_rate">Ставка</th><th data-t="th_trigger">Триггер</th><th data-t="th_contract">Контракт</th></tr></thead>
+<tbody>
+<tr><td class="cd">DEV_FREE_LISTING</td><td>Developer</td><td><span class="in">IN</span></td><td class="rt">Free (2)</td><td data-t="rv1">project_count ≤ 2</td><td>Cooperation Agreement</td></tr>
+<tr><td class="cd">DEV_COMMERCIAL_PKG</td><td>Developer</td><td><span class="in">IN</span></td><td class="rt" data-t="rv2r">Фикс / подписка</td><td data-t="rv2">3-й проект / advanced</td><td>Cooperation Agr. + Annex 4</td></tr>
+<tr><td class="cd">DEV_SUCCESS_CAPEX</td><td>Developer</td><td><span class="in">IN</span></td><td class="rt">2.7% CapEx</td><td>Definitive agreements</td><td>Cooperation Agreement</td></tr>
+<tr><td class="cd">DEV_SUCCESS_DEV</td><td>Developer</td><td><span class="in">IN</span></td><td class="rt">5% Dev Value</td><td>Definitive agreements</td><td>Cooperation Agreement</td></tr>
+<tr><td class="cd">ISA_PKG_A</td><td>Investor</td><td><span class="in">IN</span></td><td class="rt">1.5% Investment</td><td>Binding docs / capital</td><td>ISA</td></tr>
+<tr><td class="cd">ISA_PKG_B_RET</td><td>Investor</td><td><span class="in">IN</span></td><td class="rt">€4K/мес</td><td>Monthly</td><td>ISA</td></tr>
+<tr><td class="cd">ISA_PKG_B_EXEC</td><td>Investor</td><td><span class="in">IN</span></td><td class="rt">1.0% Investment</td><td>Closing / tranche</td><td>ISA</td></tr>
+<tr><td class="cd">ISA_PLATFORM_TX</td><td>Investor</td><td><span class="in">IN</span></td><td class="rt">0.4% gross tx</td><td>Platform transaction</td><td>ISA</td></tr>
+<tr><td class="cd">ISA_PKG_C_MGMT</td><td>Investor</td><td><span class="in">IN</span></td><td class="rt">10% mgmt fee</td><td>Per Term Sheet</td><td>ISA</td></tr>
+<tr><td class="cd">ISA_PKG_D_SCREEN</td><td>Investor</td><td><span class="in">IN</span></td><td class="rt">$15/project</td><td>Screening delivery</td><td>ISA</td></tr>
+<tr><td class="cd">PARTNER_VERTICAL</td><td>EPC Partner</td><td><span class="in">IN</span></td><td class="rt">50% Margin</td><td>Lead in vertical</td><td>Partnership Agreement</td></tr>
+<tr><td class="cd">PARTNER_NON_VERT</td><td>EPC Partner</td><td><span class="in">IN</span></td><td class="rt">30% Margin</td><td>Lead outside</td><td>Partnership Agreement</td></tr>
+<tr><td class="cd">PARTNER_EPC_SPLIT</td><td>EPC Partner</td><td><span class="in">IN</span></td><td class="rt">50/50 Margin</td><td>Works delivered</td><td>Partnership Agreement</td></tr>
+<tr><td class="cd">VENDOR_PLATFORM</td><td>Vendor</td><td><span class="in">IN</span></td><td class="rt">3–8% goods</td><td>Order paid</td><td>Vendor Access L1–L3</td></tr>
+<tr><td class="cd">VENDOR_LOGISTICS</td><td>Vendor</td><td><span class="in">IN</span></td><td class="rt">+1.65%</td><td>Logistics</td><td>Supply Framework L2</td></tr>
+<tr><td class="cd">MKTG_POOL</td><td>Marketing</td><td><span class="in">IN</span></td><td class="rt">Pool+1.5%</td><td data-t="rv_mktg">Взнос / closed deal</td><td>Marketing Services + IO</td></tr>
+<tr><td class="cd">TEAM_POOL_30</td><td>Internal</td><td><span class="out">OUT</span></td><td class="rt">30% Profit</td><td>Profit realized</td><td>Team Agreement</td></tr>
+<tr><td class="cd">PROJECT_LEAD_20</td><td>Internal</td><td><span class="out">OUT</span></td><td class="rt">20% Profit</td><td>DoD + Digital-Only</td><td>Deal Execution Agr.</td></tr>
+<tr><td class="cd">AGENT_MARGIN</td><td>Agent</td><td><span class="out">OUT</span></td><td class="rt">30→45→60%</td><td>Confirmed Txn</td><td>Agent Agreement</td></tr>
+<tr><td class="cd">PRE_SALE_ACCESS</td><td>All</td><td><span class="in">IN</span></td><td class="rt">€500</td><td>Invite-only</td><td>Pre-Sale Terms</td></tr>
+</tbody>
+</table></div>
+</section><div class="dd"></div>
+
+<!-- TOKEN -->
+<section class="ts" id="tok">
+<div class="sh rv"><p class="sl" data-t="t_l">§9 — Token-Ready</p><h2 class="st" data-t="t_t">Token-Ready архитектура</h2><p class="sd" data-t="t_d">Архитектура готова к конвертации — без выпуска токена</p></div>
+<div class="tg rv">
+<div class="tc g"><h4 style="color:#39B54A" data-t="t_h1">Phase 0 — Credits (2026)</h4><p data-t="t_p1">Internal unit. Credits за verified actions → discounts, priority, task allocation. Не финансовый инструмент.</p></div>
+<div class="tc g"><h4 style="color:#0086CC" data-t="t_h2">Phase 1 — Token Wrapper</h4><p data-t="t_p2">Credits wrapped в utility token на blockchain. Не security. Требует legal expertise.</p></div>
+<div class="tc g"><h4 style="color:#FFD600" data-t="t_h3">Phase 2 — Utility Token</h4><p data-t="t_p3">Full utility: governance, liquidity, partner programs. Secondary market subject to regulation.</p></div>
+<div class="tc g"><h4 data-t="t_h4">Принцип совместимости</h4><p data-t="t_p4">PayWithFiat() или BuyCreditsThenPay() — обёртка поверх тех же 30 billing-кодов. Коды не меняются.</p></div>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer class="ft">
+<svg viewBox="0 0 1541.5 320.29" xmlns="http://www.w3.org/2000/svg"><path d="M0,320.29L231.02,0h66l231.02,320.29h-57.75l-49.5-73.4H107.26l-49.5,73.4H0ZM132.01,213.52h264.02L264.02,26.69l-132.01,186.83Z" fill="#fff"/><path d="M574.4,320.29V0h49.5v320.29h-49.5Z" fill="#fff"/><path d="M863.82,320.29V33.36h-198.01V0h445.53v33.36h-198.01v286.92h-49.5Z" fill="#fff"/><path d="M1013.46,320.29L1244.48,0h66l231.02,320.29h-57.75l-49.5-73.4h-313.52l-49.5,73.4h-57.75ZM1145.47,213.52h264.02l-132.01-186.83-132.01,186.83Z" fill="#fff"/></svg>
+<p data-t="footer">AITA WORLD, S.L. · Монетизация экосистемы v3.0 · Конфиденциально</p>
+<p style="margin-top:.3rem;opacity:.5" data-t="footer2">10 профилей · 4 слоя · 31 источник дохода · 30 billing-кодов · 10 контрактов</p>
+</footer>
+
+<script>
+function tog(b){b.classList.toggle('op');b.nextElementSibling.classList.toggle('op')}
+function go(id){document.getElementById(id)?.scrollIntoView({behavior:'smooth'})}
+
+// Scroll nav
+const S=['hero','arch','p1','p2','p34','p56','p78','vend','wf','rev','tok'];
+const D=document.querySelectorAll('.nd');
+window.addEventListener('scroll',()=>{let c=0;S.forEach((id,i)=>{const e=document.getElementById(id);if(e&&e.getBoundingClientRect().top<=innerHeight/2)c=i});D.forEach((d,i)=>d.classList.toggle('on',i===c))});
+
+// Reveal
+const O=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('v')}),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>O.observe(e));
+
+// i18n
+const T={
+ru:{},
+en:{
+hero_t:"Monetization<br>Models",hero_s:"Unified monetization system for the AITA ecosystem: <strong>4 layers</strong>, <strong>10 profiles</strong>, <strong>31 revenue sources</strong>, <strong>30 billing codes</strong>. Detailed contracts, implementation scenarios, and pre-signing steps.",hero_m:"Corp OS · Master Document v3.0 · April 2026 · Confidential",scroll:"Scroll",
+a_l:"§1 — Monetization Framework",a_t:"4 Layers in One System",a_d:"Unified pipeline: contacts → projects → documents → statuses → deals → payments → evidence base",
+la_b:"A — Free Core",la_t:"Frictionless Entry",la_d:"Free zone for all new ecosystem participants.",la_1:"Personal profile & workspace",la_2:"CRM & chat",la_3:"2 free projects (Developer)",la_4:"Basic data room",
+lb_b:"B — SaaS",lb_t:"Subscriptions & Packages",lb_d:"Commercial packages for extended platform access.",lb_1:"Developer: Commercial Packages (from 3rd project)",lb_2:"Investor: ISA Packages A / B / C / D",lb_3:"Pre-Sale Access: €500 invite-only",
+lc_b:"C — Transactional",lc_t:"Core Monetization",lc_d:"Success fees, revenue share, and deal commissions.",lc_1:"Developer: 2.7% CapEx / 5% Dev Stage",lc_2:"Investor ISA: 1.5% + retainer",lc_3:"Partner: 30–50% profit share",lc_4:"Vendor: 3–8% platform fee",
+ld_b:"D — Internal",ld_t:"Corp OS — Performance-Based",ld_d:"Internal profit distribution system for deals.",ld_1:"AITA Retained: 50% Profit of the Deal",ld_2:"Team Profit Pool: 30% (self-governed)",ld_3:"Project Lead: 20% + pool participation",ld_4:"Digital-Only: not in AITA = invalid",
+p1_l:"Profile 1 / 10",p1_sd:"Supply-side actor — lists energy projects on the platform to attract investors",p1_r:"Supply-side · Counterparty: AITA WORLD, S.L.",p1_cn:"Cooperation Agreement (EN / UA)",p1_d:"Lists PV, BESS, hybrid, C&I, grid-scale projects. Free up to 2 projects, then commercial packages + success fee at deal closing.",p1_f1:"Success Fee — CapEx Stage",p1_f2:"Success Fee — Dev Stage",p1_tf:"2 projects: basic card + 10 docs + limited pool",p1_t1:"Full card + scoring + standard pool + analytics",p1_t2:"+ Investor Advertising + Roadshow + Deal Tracking",p1_t3:"Full Service + SPV + Financial Model Review + Priority",p1_tr:"Trigger: Definitive agreements signed / consideration received",
+p1_ob:"Onboarding & Pre-Signing Steps",onb_title:"Step-by-Step Onboarding",p1_s1:"<strong>Sign NDA</strong> — mandatory first step",p1_s2:"<strong>Sign Cooperation Agreement</strong> — main contract with AITA WORLD, S.L.",p1_s3:"<strong>Free Listing Activation</strong> — up to 2 projects free",ct_title:"Contract Terms",k_term:"Term:",p1_term:"12 months, auto-renewal",k_nc:"Non-circumvention:",p1_nc:"24 months after last introduction",k_ex:"Exclusivity:",p1_ex:"Only after LOI signed with AITA Investor",k_lc:"Liability Cap:",p1_lc:"Fees for last 6 months per specific project",k_eq:"Equity Option (§10):",p1_eq:"AITA may receive equity/profit share for SPV, permitting, TEO, fin. modelling",k_jur:"Law / Arbitration:",p1_jur:"Spain / CAM Madrid",
+p1_sc:"Implementation Scenario (Deal Flow)",p1_d1:"<strong>Submit Project</strong> — upload → Draft status → AITA verification",p1_d2:"<strong>Verified → Published</strong> — project listed for investors",p1_d3:"<strong>Matchmaking</strong> — AITA connects with investors, EPC, suppliers",p1_d4:"<strong>LOI signed</strong> → exclusivity. CapEx (2.7%) or Dev (5%)",p1_d5:"<strong>Due Diligence</strong> — Deal Room, SPV, financial model, EPC tender",p1_d6:"<strong>Closing</strong> → Success Fee payment within 10 business days",p1_cl:"Stage Classification",p1_capex:"RTB achieved, permits + grid + land secured, FID, EPC in tender → 2.7%",p1_dev:"Pre-RTB, permits in progress, no FID, RTB 12+ months → 5%",p1_disp_k:"Stage dispute:",p1_disp_v:"Developer declares; AITA may challenge per §8.5",
+p2_l:"Profile 2 / 10",p2_sd:"Demand-side actor — access to verified projects for portfolio formation",p2_r:"Demand-side · Counterparty: AITA WORLD, S.L.",p2_cn:"Investor Services Agreement — ISA (EN / UA / ES)",p2_d:"Access to verified projects. 4 service packages: matching, advisory retainer, co-investment, compliance screening.",p2_f1:"Pkg A — Matching Fee",p2_f2:"Pkg B — /month retainer",p2_f3:"Pkg C — Mgmt Fee",p2_f4:"Pkg D — /project screening",p2_tr:"Trigger: Binding docs / capital transfer / retainer / screening delivery",
+p2_ob:"Onboarding & Pre-Signing Steps",p2_s1:"<strong>Sign NDA</strong>",p2_s2:"<strong>Sign ISA</strong> — Investor Services Agreement",p2_s3:"<strong>Select Package</strong> — A / B / C / D",p2_s4:"<strong>Profile Activation</strong> on AITA Platform",p2_term:"12 months, auto-renewal",p2_nc:"12 months after last contact",p2_nd:"ISA fees do not stack with Cooperation Agreement fees",p2_jur:"Spain / CAM Madrid",
+p2_sc:"Implementation Scenario (Investment Flow)",p2_d1:"<strong>Select ISA Package</strong> — service scope & fee model",p2_d2:"<strong>Project Discovery</strong> — filter by stage, geography, ticket size",p2_d3:"<strong>Baseline Audit</strong> — data room, legal status, technical & financial overview",p2_d4:"<strong>Deal Tracking</strong> — LOI → Term Sheet → DD → Closing",p2_d5:"<strong>Legal Coordination</strong> — AITA coordinates legal workflow",p2_d6:"<strong>Closing</strong> → fee event: 1.5% Pkg A / 1% Pkg B / 10% Pkg C",p2_pkg:"Package Details",p2_pa:"1.5% × Investment Amount (earliest of binding docs OR 1st capital transfer)",p2_pb:"€4K/month (20 hrs) + 1% closing + 0.4% gross platform txn",p2_pc:"10% management fee per Term Sheet (no closing = no fee)",p2_pd:"$15/project — AML/KYC + sanctions + bank readiness",
+p34_l:"Profiles 3–4",p34_t:"EPC Partner & Deal Delivery Team",
+p3_r:"Service-side · Counterparty: AITA WORLD, S.L.",p3_cn:"Partnership Agreement (EPC Partners)",p3_d:"EPC contractors receive leads, tenders, and equipment marketplace access. Revenue share by verticals.",p3_f1:"Lead In Vertical",p3_f2:"Lead Outside",p3_f3:"EPC Works Margin",p3_f4:"Own Project Fee",p3_tr:"Trigger: Payment confirmed / binding deal agreement",p3_ob:"Onboarding & Pre-Signing Steps",p3_s1:"<strong>Sign NDA</strong>",p3_s2:"<strong>Sign Partnership Agreement</strong>",p3_s3:"<strong>Partner Profile Activation</strong> + Partner Dashboard",p3_term:"12 months, auto-renewal",p3_ck:"Condition changes:",p3_cv:"AITA: 50-day notice",p3_lp:"90-day lead protection window",p3_ob2:"+9% works / +4% equipment norms",p3_jur:"Spain / CAM Madrid",p3_sc:"Implementation Scenario",p3_d1:"<strong>Lead Distribution</strong> — AITA assigns leads by capability, geography, vertical",p3_d2:"<strong>Equipment Marketplace</strong> — listing equipment (solar, BESS, industrial)",p3_d3:"<strong>Works / EPC Sales</strong> — AITA sells EPC/works; 50/50 profit split",p3_d4:"<strong>Procurement</strong> — multi-vendor tendering (min 3 bidders), open-book",p3_d5:"<strong>Settlement</strong> — monthly statements, commission tracker",
+p4_r:"Internal · Counterparty: AITA WORLD, S.L.",p4_cn:"Deal Delivery Team Agreement (EN / UA)",p4_d:"Tier-1 providers (financial, legal, technical) support projects. 30% Team Pool from deal profit.",p4_f1:"Team Profit Pool",p4_f2:"AITA Retained",p4_tr:"Trigger: Profit realized — no closing = no payment",p4_ob:"Onboarding & Pre-Signing Steps",p4_s1:"<strong>Nomination</strong> by AITA management",p4_s2:"<strong>NDA + Team Agreement</strong>",p4_s3:"<strong>Deal assignment</strong> via AITA Platform",p4_term:"Per deal / project",p4_nc:"5 years after team exit",p4_br:"Immediate termination + forfeiture of pending payments",p4_ag:"All obligations via Founder/CEO approval",p4_do:"Off-platform = no binding obligations",p4_sc:"Implementation Scenario",p4_d1:"<strong>Deal Structuring</strong> — Deal Room: negotiations, agenda, contracts",p4_d2:"<strong>SPV & Finance</strong> — SPV, financial model, PPA logic, tendering",p4_d3:"<strong>Permitting & Engineering</strong> — TEO, feasibility",p4_d4:"<strong>Procurement</strong> — open-book, multi-vendor (min 3)",p4_d5:"<strong>Closing</strong> — settlement waterfall, Evidence Ledger",
+p56_l:"Profiles 5–6",p56_t:"Project Lead & Sales Agent",
+p5_r:"Internal · Counterparty: AITA WORLD, S.L.",p5_cn:"Deal Execution Agreement — Project Lead (EN / UA)",p5_d:"Internal deal leader end-to-end. 20% Profit of the Deal + 30% Team Pool participation.",p5_f1:"Lead Success Fee",p5_f2:"Team Pool (pro-rata)",p5_tr:"Trigger: DoD + Profit realized + Digital-Only validation",p5_ob:"Onboarding & Pre-Signing Steps",p5_s1:"<strong>AITA Nomination</strong> — Lead cannot self-assign",p5_s2:"<strong>Sign Deal Execution Agreement</strong>",p5_s3:"<strong>All activity via AITA Platform</strong>",p5_term:"Per deal, until closing or termination",p5_nc:"5 years (breach = forfeiture + damages)",p5_res:"Up to 10% withheld for 90–180 days",p5_adv:"Min 45 min/day, response within 4 business hours",p5_next:"Successful Lead → priority for next deal",p5_sc:"Implementation Scenario",p5_d1:"<strong>Deal Leadership</strong> — agenda, timelines, coordination",p5_d2:"<strong>Team Management</strong> — Delivery Team tasks",p5_d3:"<strong>Negotiation</strong> — developer, investor, EPC, legal",p5_d4:"<strong>Documentation</strong> — term sheets, SPV, EPC contracts, fin. models",p5_d5:"<strong>Risk & Closing</strong> — escalation, fund flows, Evidence Ledger",
+p6_r:"External · Counterparty: AITA WORLD, S.L.",p6_cn:"Agent Agreement — Sales Agent (EN / UA)",p6_d:"Finds B2B buyers, agrees Client Price ≥ Strike Price. Progressive commission. AITA always 20%.",p6_note:"AITA: <strong style=\"color:#fff\">20% of margin</strong> (always). Recruiter: 50→35→20%.",p6_tr:"Trigger: Confirmed Transaction",p6_ob:"Onboarding & Pre-Signing Steps",p6_s1:"<strong>Recruiting</strong> — via Recruiter or AITA",p6_s2:"<strong>Sign Agent Agreement</strong>",p6_s3:"<strong>Telegram bot access</strong> and catalogue",p6_s4:"<strong>Start Level 1</strong> — auto-upgrade by turnover",p6_term:"1 year, auto-renewal",p6_ac:"12 months (breach = forfeiture + penalty)",p6_ex:"Non-exclusive; AITA goods — only through AITA",p6_lr:"Turnover below threshold for 3 consecutive months",p6_sc:"Implementation Scenario (Transaction Flow)",p6_d1:"<strong>Identify B2B buyer</strong> from AITA catalogue",p6_d2:"<strong>Request to AITA</strong> via Telegram bot",p6_d3:"<strong>AITA → Strike Price</strong> + delivery terms",p6_d4:"<strong>Agent → Client Price</strong> (≥ Strike) → confirmation",p6_d5:"<strong>AITA closes</strong> — invoice, logistics, warranty",p6_d6:"<strong>Confirmed Transaction</strong> → auto payout",
+p78_l:"Profiles 7–8",p78_t:"Recruiter & Marketing Client",
+p7_r:"External · Counterparty: AITA WORLD, S.L.",p7_cn:"Partner Agreement — Recruiter (EN / UA)",p7_d:"Builds agent network → passive income from every transaction of every agent. Dual role: can also be an agent.",p7_f1:"Max share (L1 agents)",p7_f2:"Max share (L2)",p7_f3:"Max share (L3)",p7_f4:"AITA — always",p7_tr:"Trigger: Confirmed Transaction of agent in network",p7_ob:"Onboarding & Pre-Signing Steps",p7_s1:"<strong>Sign Partner Agreement</strong> (Recruiter)",p7_s2:"<strong>Activate 3 agents</strong> → Team Builder status",p7_s3:"<strong>Network Dashboard</strong> — network management",p7_term:"1 year, auto-renewal",p7_ap:"No poaching agents to competing platforms",p7_cap:"No limits",p7_dual:"Can be Sales Agent simultaneously",p7_sc:"Scenario (Passive Income)",p7_d1:"<strong>Recruit agents</strong> — invite links, training",p7_d2:"<strong>Agents sell</strong> → passive income",p7_d3:"<strong>Auto calculation</strong> — per agent per deal, monthly settlement",p7_d4:"<strong>Scaling</strong> — top agents → sub-recruiters",p7_ex_k:"Example:",p7_ex_v:"10 agents × €20K/month → ≈ €5,265/month passive income",
+p8_r:"External · Counterparty: AITA WORLD, S.L.",p8_cn:"Marketing Services Agreement + Service Order (Annex)",p8_d:"Pool contribution → participation in incoming lead allocation per Allocation Policy.",p8_f1:"Pool contribution",p8_f2:"Success Fee (opt.)",p8_tr:"Trigger: Pool payment / closed deal",p8_ob:"Onboarding & Pre-Signing Steps",p8_s1:"<strong>Sign Marketing Services Agreement</strong>",p8_s2:"<strong>Service Order (Annex)</strong> — market, budget, campaign period",p8_term:"Min 3 months, auto-renewal",p8_mk:"Model:",p8_mv:"Pool model + Allocation Policy",p8_ff:"disable_landing_pages — LaaS obsolete",p8_sc:"Scenario (Marketing Funnel)",p8_d1:"<strong>Pay pool contribution</strong> → active status",p8_d2:"<strong>AITA Campaigns</strong> — Google / Facebook / Instagram",p8_d3:"<strong>Lead Allocation</strong> — per Allocation Policy",p8_d4:"<strong>Client closes deal</strong>",p8_d5:"<strong>Success Fee 1.5%</strong> (optional)",
+v_l:"Profiles 9–10",v_t:"Vendors & Equipment",v_d:"Supply chain via platform: from catalogue to strategic partnership",v1_b:"L1 — Vendor Access Agreement",v1_t:"Catalogue & Spot Orders",v1_d:"Listing free. Commission at settlement. Vendor Rating → tier (3–8%), routing priority.",v1_det:"Contract Details",v1_nc:"24 months (AITA Leads + Registered Users)",v1_ci:"Material breach → immediate termination",v1_pay:"All orders — only through AITA Platform (§12)",v2_b:"L2 — Supply Framework Agreement",v2_t:"PO + Aggregation + SLA",v2_d:"PO/Call-off workflow. Auto-tracking. SLA fast-track. Settlement + payout.",v3_b:"L3 — Strategic Vendor Program",v3_t:"Vendor Program Modules",v3_d:"Only by RTB Gate + signed Annex. No gate = no obligations (§6–7).",p10_cn:"Equipment Supply Framework Agreement",p10_d:"AITA as Seller/Supplier. Framework agreement + Annexes per delivery. Margin included in price.",p10_f1:"Included in price",p10_f2:"Engineering Visit",
+w_l:"§8 — Billing Policy",w_t:"Waterfall: Profit of the Deal",w_h1:"Reserve",w_p1:"Up to 10% of Project Lead payout withheld for 90–180 days (proof of delivery).",w_h2:"Anti-Double",w_p2:"One service = one fee. Different counterparties can earn from the same deal.",w_h3:"Digital-Only",w_p3:"Not in AITA = 'unverifiable' → may not be paid.",w_h4:"Individual Limit",w_p4:"Max 2 payouts without BUSINESS_VERIFIED → auto upgrade_to_business_required.",
+r_l:"§3 + §7 — Billing Events & Revenue",r_t:"Revenue Matrix",th_code:"Code",th_prof:"Profile",th_rate:"Rate",th_trigger:"Trigger",th_contract:"Contract",rv1:"project_count ≤ 2",rv2r:"Fixed / subscription",rv2:"3rd project / advanced",rv_mktg:"Contribution / closed deal",
+t_l:"§9 — Token-Ready",t_t:"Token-Ready Architecture",t_d:"Architecture ready for conversion — without token issuance",t_h1:"Phase 0 — Credits (2026)",t_p1:"Internal unit. Credits for verified actions → discounts, priority, task allocation. Not a financial instrument.",t_h2:"Phase 1 — Token Wrapper",t_p2:"Credits wrapped in utility token on blockchain. Not a security. Requires legal expertise.",t_h3:"Phase 2 — Utility Token",t_p3:"Full utility: governance, liquidity, partner programs. Secondary market subject to regulation.",t_h4:"Compatibility Principle",t_p4:"PayWithFiat() or BuyCreditsThenPay() — wrapper over the same 30 billing codes. Codes don't change.",
+footer:"AITA WORLD, S.L. · Ecosystem Monetization v3.0 · Confidential",footer2:"10 profiles · 4 layers · 31 revenue sources · 30 billing codes · 10 contracts",
+nav_overview:"Overview",nav_arch:"Architecture",nav_p1:"Developer",nav_p2:"Investor",nav_p34:"EPC & DDT",nav_p56:"Lead & Agent",nav_p78:"Recruiter & Mktg",nav_v:"Vendors",nav_w:"Waterfall",nav_r:"Revenue",nav_t:"Token"
+},
+es:{
+hero_t:"Modelos de<br>monetización",hero_s:"Sistema unificado de monetización del ecosistema AITA: <strong>4 capas</strong>, <strong>10 perfiles</strong>, <strong>31 fuentes de ingresos</strong>, <strong>30 códigos de facturación</strong>. Contratos detallados, escenarios de implementación y pasos previos a la firma.",hero_m:"Corp OS · Documento maestro v3.0 · Abril 2026 · Confidencial",scroll:"Scroll",
+a_l:"§1 — Marco de monetización",a_t:"4 capas en un solo sistema",a_d:"Circuito único: contactos → proyectos → documentos → estados → acuerdos → pagos → base probatoria",
+la_b:"A — Free Core",la_t:"Entrada sin fricción",la_d:"Zona gratuita para todos los nuevos participantes del ecosistema.",la_1:"Perfil personal y workspace",la_2:"CRM y chat",la_3:"2 proyectos gratis (Developer)",la_4:"Data room básico",
+lb_b:"B — SaaS",lb_t:"Suscripciones y paquetes",lb_d:"Paquetes comerciales para acceso ampliado a la plataforma.",lb_1:"Developer: Commercial Packages (desde el 3er proyecto)",lb_2:"Investor: ISA Packages A / B / C / D",lb_3:"Pre-Sale Access: €500 solo por invitación",
+lc_b:"C — Transactional",lc_t:"Monetización principal",lc_d:"Success fees, participación en ingresos y comisiones por acuerdos.",lc_1:"Developer: 2.7% CapEx / 5% Dev Stage",lc_2:"Investor ISA: 1.5% + retainer",lc_3:"Partner: 30–50% profit share",lc_4:"Vendor: 3–8% platform fee",
+ld_b:"D — Internal",ld_t:"Corp OS — basado en resultados",ld_d:"Sistema interno de distribución de beneficios por acuerdos.",ld_1:"AITA Retained: 50% Profit of the Deal",ld_2:"Team Profit Pool: 30% (autogobernado)",ld_3:"Project Lead: 20% + participación en pool",ld_4:"Digital-Only: no está en AITA = inválido",
+p1_l:"Perfil 1 / 10",p1_sd:"Actor supply-side — publica proyectos energéticos en la plataforma para atraer inversores",p1_r:"Supply-side · Contraparte: AITA WORLD, S.L.",p1_cn:"Cooperation Agreement (EN / UA)",p1_d:"Publica proyectos PV, BESS, hybrid, C&I, grid-scale. Gratis hasta 2 proyectos, luego paquetes comerciales + success fee al cierre.",p1_f1:"Success Fee — CapEx Stage",p1_f2:"Success Fee — Dev Stage",p1_tf:"2 proyectos: tarjeta básica + 10 docs + pool limitado",p1_t1:"Tarjeta completa + scoring + pool estándar + analytics",p1_t2:"+ Investor Advertising + Roadshow + Deal Tracking",p1_t3:"Full Service + SPV + Financial Model Review + Priority",p1_tr:"Trigger: Acuerdos definitivos firmados / contraprestación recibida",
+p1_ob:"Onboarding y pasos previos a la firma",onb_title:"Onboarding paso a paso",p1_s1:"<strong>Firma del NDA</strong> — primer paso obligatorio",p1_s2:"<strong>Firma del Cooperation Agreement</strong> — contrato principal con AITA WORLD, S.L.",p1_s3:"<strong>Activación del Free Listing</strong> — hasta 2 proyectos gratis",ct_title:"Condiciones del contrato",k_term:"Plazo:",p1_term:"12 meses, renovación automática",k_nc:"Non-circumvention:",p1_nc:"24 meses tras la última introducción",k_ex:"Exclusividad:",p1_ex:"Solo tras firma del LOI con inversor AITA",k_lc:"Límite de responsabilidad:",p1_lc:"Honorarios de los últimos 6 meses por proyecto específico",k_eq:"Equity Option (§10):",p1_eq:"AITA puede recibir equity/profit share por SPV, permisos, TEO, modelización financiera",k_jur:"Ley / Arbitraje:",p1_jur:"España / CAM Madrid",
+p1_sc:"Escenario de implementación (Deal Flow)",p1_d1:"<strong>Enviar Proyecto</strong> — carga → estado Draft → verificación AITA",p1_d2:"<strong>Verificado → Publicado</strong> — proyecto listado para inversores",p1_d3:"<strong>Matchmaking</strong> — AITA conecta con inversores, EPC, proveedores",p1_d4:"<strong>LOI firmado</strong> → exclusividad. CapEx (2.7%) o Dev (5%)",p1_d5:"<strong>Due Diligence</strong> — Deal Room, SPV, modelo financiero, licitación EPC",p1_d6:"<strong>Cierre</strong> → pago del Success Fee en 10 días hábiles",p1_cl:"Clasificación de etapas",p1_capex:"RTB alcanzado, permisos + red + terreno asegurados, FID, EPC en licitación → 2.7%",p1_dev:"Pre-RTB, permisos en progreso, sin FID, RTB 12+ meses → 5%",p1_disp_k:"Disputa de etapa:",p1_disp_v:"El Developer declara; AITA puede impugnar según §8.5",
+p2_l:"Perfil 2 / 10",p2_sd:"Actor demand-side — acceso a proyectos verificados para formación de portafolio",p2_r:"Demand-side · Contraparte: AITA WORLD, S.L.",p2_cn:"Investor Services Agreement — ISA (EN / UA / ES)",p2_d:"Acceso a proyectos verificados. 4 paquetes de servicio: matching, retainer advisory, co-inversión, screening de compliance.",p2_f1:"Pkg A — Matching Fee",p2_f2:"Pkg B — /mes retainer",p2_f3:"Pkg C — Mgmt Fee",p2_f4:"Pkg D — /proyecto screening",p2_tr:"Trigger: Docs vinculantes / transferencia de capital / retainer / entrega de screening",
+p2_ob:"Onboarding y pasos previos a la firma",p2_s1:"<strong>Firma del NDA</strong>",p2_s2:"<strong>Firma del ISA</strong> — Investor Services Agreement",p2_s3:"<strong>Selección de paquete</strong> — A / B / C / D",p2_s4:"<strong>Activación del perfil</strong> en AITA Platform",p2_term:"12 meses, renovación automática",p2_nc:"12 meses tras el último contacto",p2_nd:"Los fees del ISA no se acumulan con los del Cooperation Agreement",p2_jur:"España / CAM Madrid",
+p2_sc:"Escenario de implementación (Investment Flow)",p2_d1:"<strong>Seleccionar paquete ISA</strong> — alcance de servicios y modelo de fees",p2_d2:"<strong>Descubrimiento de proyectos</strong> — filtrar por etapa, geografía, ticket",p2_d3:"<strong>Baseline Audit</strong> — data room, estado legal, resumen técnico y financiero",p2_d4:"<strong>Deal Tracking</strong> — LOI → Term Sheet → DD → Cierre",p2_d5:"<strong>Coordinación Legal</strong> — AITA coordina el flujo legal",p2_d6:"<strong>Cierre</strong> → fee event: 1.5% Pkg A / 1% Pkg B / 10% Pkg C",p2_pkg:"Detalles de paquetes",p2_pa:"1.5% × Monto de Inversión (el primero entre docs vinculantes O 1ª transferencia)",p2_pb:"€4K/mes (20 horas) + 1% cierre + 0.4% txn bruta en plataforma",p2_pc:"10% management fee por Term Sheet (sin cierre = sin fee)",p2_pd:"$15/proyecto — AML/KYC + sanciones + bank readiness",
+p34_l:"Perfiles 3–4",p34_t:"EPC Partner & Deal Delivery Team",p3_r:"Service-side · Contraparte: AITA WORLD, S.L.",p3_cn:"Partnership Agreement (EPC Partners)",p3_d:"Contratistas EPC reciben leads, licitaciones y acceso al marketplace de equipos. Revenue share por verticales.",p3_f1:"Lead en Vertical",p3_f2:"Lead fuera de Vertical",p3_f3:"Margen Works EPC",p3_f4:"Fee Proyecto Propio",p3_tr:"Trigger: Pago confirmado / acuerdo vinculante",p3_ob:"Onboarding y pasos previos a la firma",p3_s1:"<strong>Firma del NDA</strong>",p3_s2:"<strong>Firma del Partnership Agreement</strong>",p3_s3:"<strong>Activación del Partner Profile</strong> + Partner Dashboard",p3_term:"12 meses, renovación automática",p3_ck:"Cambios de condiciones:",p3_cv:"AITA: notificación de 50 días",p3_lp:"Ventana de protección de lead de 90 días",p3_ob2:"+9% works / +4% normas de equipos",p3_jur:"España / CAM Madrid",p3_sc:"Escenario de implementación",p3_d1:"<strong>Distribución de Leads</strong> — AITA asigna por capacidad, geografía, vertical",p3_d2:"<strong>Marketplace de Equipos</strong> — listado de equipos (solar, BESS, industrial)",p3_d3:"<strong>Ventas Works / EPC</strong> — AITA vende; reparto 50/50",p3_d4:"<strong>Procurement</strong> — licitación multi-vendor (min 3), open-book",p3_d5:"<strong>Liquidación</strong> — estados mensuales, tracker de comisiones",
+p4_r:"Interno · Contraparte: AITA WORLD, S.L.",p4_cn:"Deal Delivery Team Agreement (EN / UA)",p4_d:"Proveedores Tier-1 (financieros, legales, técnicos) apoyan proyectos. 30% Team Pool del beneficio.",p4_f1:"Team Profit Pool",p4_f2:"AITA Retained",p4_tr:"Trigger: Beneficio realizado — sin cierre = sin pago",p4_ob:"Onboarding y pasos previos a la firma",p4_s1:"<strong>Nominación</strong> por dirección AITA",p4_s2:"<strong>NDA + Team Agreement</strong>",p4_s3:"<strong>Asignación de deals</strong> vía AITA Platform",p4_term:"Por deal / proyecto",p4_nc:"5 años tras salida del equipo",p4_br:"Terminación inmediata + pérdida de pagos pendientes",p4_ag:"Todas las obligaciones vía aprobación Founder/CEO",p4_do:"Fuera de plataforma = sin obligaciones vinculantes",p4_sc:"Escenario de implementación",p4_d1:"<strong>Estructuración</strong> — Deal Room: negociaciones, agenda, contratos",p4_d2:"<strong>SPV & Finanzas</strong> — SPV, modelo financiero, PPA, licitación",p4_d3:"<strong>Permisos & Ingeniería</strong> — TEO, viabilidad",p4_d4:"<strong>Procurement</strong> — open-book, multi-vendor (min 3)",p4_d5:"<strong>Cierre</strong> — cascada de liquidación, Evidence Ledger",
+p56_l:"Perfiles 5–6",p56_t:"Project Lead & Sales Agent",p5_r:"Interno · Contraparte: AITA WORLD, S.L.",p5_cn:"Deal Execution Agreement — Project Lead (EN / UA)",p5_d:"Líder interno del caso end-to-end. 20% Profit of the Deal + participación en 30% Team Pool.",p5_f1:"Lead Success Fee",p5_f2:"Team Pool (pro-rata)",p5_tr:"Trigger: DoD + Beneficio realizado + validación Digital-Only",p5_ob:"Onboarding y pasos previos a la firma",p5_s1:"<strong>Nominación AITA</strong> — Lead no puede autoasignarse",p5_s2:"<strong>Firma del Deal Execution Agreement</strong>",p5_s3:"<strong>Toda actividad vía AITA Platform</strong>",p5_term:"Por deal, hasta cierre o terminación",p5_nc:"5 años (incumplimiento = pérdida + daños)",p5_res:"Hasta 10% retenido 90–180 días",p5_adv:"Min 45 min/día, respuesta en 4 horas hábiles",p5_next:"Lead exitoso → prioridad para siguiente deal",p5_sc:"Escenario de implementación",p5_d1:"<strong>Liderazgo del Deal</strong> — agenda, plazos, coordinación",p5_d2:"<strong>Gestión del Equipo</strong> — tareas del Delivery Team",p5_d3:"<strong>Negociación</strong> — developer, inversor, EPC, legal",p5_d4:"<strong>Documentación</strong> — term sheets, SPV, contratos EPC, modelos financieros",p5_d5:"<strong>Riesgo & Cierre</strong> — escalación, flujos de fondos, Evidence Ledger",
+p6_r:"Externo · Contraparte: AITA WORLD, S.L.",p6_cn:"Agent Agreement — Sales Agent (EN / UA)",p6_d:"Encuentra compradores B2B, acuerda Client Price ≥ Strike Price. Comisión progresiva. AITA siempre 20%.",p6_note:"AITA: <strong style=\"color:#fff\">20% del margen</strong> (siempre). Reclutador: 50→35→20%.",p6_tr:"Trigger: Transacción Confirmada",p6_ob:"Onboarding y pasos previos a la firma",p6_s1:"<strong>Reclutamiento</strong> — vía Recruiter o AITA",p6_s2:"<strong>Firma del Agent Agreement</strong>",p6_s3:"<strong>Acceso al bot de Telegram</strong> y catálogo",p6_s4:"<strong>Inicio Nivel 1</strong> — upgrade automático por volumen",p6_term:"1 año, renovación automática",p6_ac:"12 meses (incumplimiento = pérdida + penalización)",p6_ex:"No exclusivo; productos AITA — solo a través de AITA",p6_lr:"Volumen bajo el umbral 3 meses consecutivos",p6_sc:"Escenario (Flujo de Transacción)",p6_d1:"<strong>Identificar comprador B2B</strong> del catálogo AITA",p6_d2:"<strong>Solicitud a AITA</strong> vía bot de Telegram",p6_d3:"<strong>AITA → Strike Price</strong> + condiciones de entrega",p6_d4:"<strong>Agente → Client Price</strong> (≥ Strike) → confirmación",p6_d5:"<strong>AITA cierra</strong> — factura, logística, garantía",p6_d6:"<strong>Transacción Confirmada</strong> → pago automático",
+p78_l:"Perfiles 7–8",p78_t:"Recruiter & Marketing Client",p7_r:"Externo · Contraparte: AITA WORLD, S.L.",p7_cn:"Partner Agreement — Recruiter (EN / UA)",p7_d:"Construye red de agentes → ingreso pasivo por cada transacción de cada agente. Rol dual: puede ser agente también.",p7_f1:"Cuota máx. (agentes L1)",p7_f2:"Cuota máx. (L2)",p7_f3:"Cuota máx. (L3)",p7_f4:"AITA — siempre",p7_tr:"Trigger: Transacción Confirmada de agente en la red",p7_ob:"Onboarding y pasos previos a la firma",p7_s1:"<strong>Firma del Partner Agreement</strong> (Recruiter)",p7_s2:"<strong>Activar 3 agentes</strong> → estatus Team Builder",p7_s3:"<strong>Network Dashboard</strong> — gestión de red",p7_term:"1 año, renovación automática",p7_ap:"Prohibido captar agentes para competidores",p7_cap:"Sin límites",p7_dual:"Puede ser Sales Agent simultáneamente",p7_sc:"Escenario (Ingreso Pasivo)",p7_d1:"<strong>Reclutar agentes</strong> — links de invitación, capacitación",p7_d2:"<strong>Agentes venden</strong> → ingreso pasivo",p7_d3:"<strong>Cálculo automático</strong> — por agente por deal, liquidación mensual",p7_d4:"<strong>Escalamiento</strong> — top agents → sub-reclutadores",p7_ex_k:"Ejemplo:",p7_ex_v:"10 agentes × €20K/mes → ≈ €5.265/mes ingreso pasivo",
+p8_r:"Externo · Contraparte: AITA WORLD, S.L.",p8_cn:"Marketing Services Agreement + Service Order (Annex)",p8_d:"Contribución al pool → participación en distribución de leads entrantes por Allocation Policy.",p8_f1:"Contribución al pool",p8_f2:"Success Fee (opc.)",p8_tr:"Trigger: Pago de contribución / deal cerrado",p8_ob:"Onboarding y pasos previos a la firma",p8_s1:"<strong>Firma del Marketing Services Agreement</strong>",p8_s2:"<strong>Service Order (Annex)</strong> — mercado, presupuesto, periodo de campaña",p8_term:"Mín. 3 meses, renovación automática",p8_mk:"Modelo:",p8_mv:"Modelo pool + Allocation Policy",p8_ff:"disable_landing_pages — LaaS obsoleto",p8_sc:"Escenario (Marketing Funnel)",p8_d1:"<strong>Pago de contribución al Pool</strong> → estatus activo",p8_d2:"<strong>Campañas AITA</strong> — Google / Facebook / Instagram",p8_d3:"<strong>Asignación de Leads</strong> — por Allocation Policy",p8_d4:"<strong>Cliente cierra deal</strong>",p8_d5:"<strong>Success Fee 1.5%</strong> (opcional)",
+v_l:"Perfiles 9–10",v_t:"Vendors y equipos",v_d:"Cadena de suministro vía plataforma: del catálogo a la asociación estratégica",v1_b:"L1 — Vendor Access Agreement",v1_t:"Catálogo y pedidos spot",v1_d:"Listado gratuito. Comisión al settlement. Vendor Rating → tier (3–8%), prioridad de routing.",v1_det:"Detalles del contrato",v1_nc:"24 meses (AITA Leads + Usuarios Registrados)",v1_ci:"Incumplimiento material → terminación inmediata",v1_pay:"Todos los pedidos — solo a través de AITA Platform (§12)",v2_b:"L2 — Supply Framework Agreement",v2_t:"PO + Agregación + SLA",v2_d:"PO/Call-off workflow. Auto-tracking. SLA fast-track. Settlement + payout.",v3_b:"L3 — Strategic Vendor Program",v3_t:"Vendor Program Modules",v3_d:"Solo por RTB Gate + Annex firmado. Sin gate = sin obligaciones (§6–7).",p10_cn:"Equipment Supply Framework Agreement",p10_d:"AITA como Vendedor/Proveedor. Contrato marco + Annexes por entrega. Margen incluido en precio.",p10_f1:"Incluido en precio",p10_f2:"Visita de Ingeniería",
+w_l:"§8 — Política de Facturación",w_t:"Waterfall: Profit of the Deal",w_h1:"Reserva",w_p1:"Hasta 10% del pago del Project Lead retenido 90–180 días (prueba de entrega).",w_h2:"Anti-Double",w_p2:"Un servicio = un fee. Diferentes contrapartes pueden ganar del mismo deal.",w_h3:"Digital-Only",w_p3:"No en AITA = 'no verificable' → puede no pagarse.",w_h4:"Límite para personas físicas",w_p4:"Máx. 2 pagos sin BUSINESS_VERIFIED → auto upgrade_to_business_required.",
+r_l:"§3 + §7 — Billing Events & Revenue",r_t:"Revenue Matrix",th_code:"Código",th_prof:"Perfil",th_rate:"Tarifa",th_trigger:"Trigger",th_contract:"Contrato",rv1:"project_count ≤ 2",rv2r:"Fijo / suscripción",rv2:"3er proyecto / avanzado",rv_mktg:"Contribución / deal cerrado",
+t_l:"§9 — Token-Ready",t_t:"Arquitectura Token-Ready",t_d:"Arquitectura lista para conversión — sin emisión de token",t_h1:"Fase 0 — Credits (2026)",t_p1:"Unidad interna. Credits por acciones verificadas → descuentos, prioridad, asignación. No instrumento financiero.",t_h2:"Fase 1 — Token Wrapper",t_p2:"Credits envueltos en utility token en blockchain. No security. Requiere expertise legal.",t_h3:"Fase 2 — Utility Token",t_p3:"Utilidad completa: gobernanza, liquidez, programas de socios. Mercado secundario sujeto a regulación.",t_h4:"Principio de compatibilidad",t_p4:"PayWithFiat() o BuyCreditsThenPay() — wrapper sobre los mismos 30 códigos. Los códigos no cambian.",
+footer:"AITA WORLD, S.L. · Monetización del ecosistema v3.0 · Confidencial",footer2:"10 perfiles · 4 capas · 31 fuentes de ingresos · 30 códigos de facturación · 10 contratos",
+nav_overview:"Resumen",nav_arch:"Arquitectura",nav_p1:"Developer",nav_p2:"Investor",nav_p34:"EPC & DDT",nav_p56:"Lead & Agent",nav_p78:"Recruiter & Mktg",nav_v:"Vendors",nav_w:"Waterfall",nav_r:"Revenue",nav_t:"Token"
+},
+de:{
+hero_t:"Monetarisierungs-<br>modelle",hero_s:"Einheitliches Monetarisierungssystem des AITA-Ökosystems: <strong>4 Ebenen</strong>, <strong>10 Profile</strong>, <strong>31 Einnahmequellen</strong>, <strong>30 Abrechnungscodes</strong>. Detaillierte Verträge, Umsetzungsszenarien und Schritte vor der Unterzeichnung.",hero_m:"Corp OS · Masterdokument v3.0 · April 2026 · Vertraulich",scroll:"Scroll",
+a_l:"§1 — Monetarisierungsrahmen",a_t:"4 Ebenen in einem System",a_d:"Einheitliche Pipeline: Kontakte → Projekte → Dokumente → Status → Deals → Zahlungen → Nachweis",
+la_b:"A — Free Core",la_t:"Reibungsloser Einstieg",la_d:"Kostenlose Zone für alle neuen Ökosystem-Teilnehmer.",la_1:"Persönliches Profil & Workspace",la_2:"CRM & Chat",la_3:"2 kostenlose Projekte (Developer)",la_4:"Basis-Datenraum",
+lb_b:"B — SaaS",lb_t:"Abonnements & Pakete",lb_d:"Kommerzielle Pakete für erweiterten Plattformzugang.",lb_1:"Developer: Commercial Packages (ab 3. Projekt)",lb_2:"Investor: ISA Packages A / B / C / D",lb_3:"Pre-Sale Access: €500 nur auf Einladung",
+lc_b:"C — Transactional",lc_t:"Kernmonetarisierung",lc_d:"Erfolgsgebühren, Umsatzbeteiligung und Deal-Provisionen.",lc_1:"Developer: 2,7% CapEx / 5% Dev Stage",lc_2:"Investor ISA: 1,5% + Retainer",lc_3:"Partner: 30–50% Gewinnbeteiligung",lc_4:"Vendor: 3–8% Plattformgebühr",
+ld_b:"D — Internal",ld_t:"Corp OS — Leistungsbasiert",ld_d:"Internes Gewinnverteilungssystem für Deals.",ld_1:"AITA Retained: 50% Profit of the Deal",ld_2:"Team Profit Pool: 30% (selbstverwaltet)",ld_3:"Project Lead: 20% + Pool-Beteiligung",ld_4:"Digital-Only: nicht in AITA = ungültig",
+p1_l:"Profil 1 / 10",p1_sd:"Supply-Side-Akteur — listet Energieprojekte auf der Plattform zur Investorengewinnung",p1_r:"Supply-Side · Vertragspartner: AITA WORLD, S.L.",p1_cn:"Cooperation Agreement (EN / UA)",p1_d:"Listet PV-, BESS-, Hybrid-, C&I-, Grid-Scale-Projekte. Kostenlos bis 2 Projekte, danach kommerzielle Pakete + Erfolgsgebühr bei Abschluss.",p1_f1:"Success Fee — CapEx Stage",p1_f2:"Success Fee — Dev Stage",p1_tf:"2 Projekte: Basiskarte + 10 Docs + limitierter Pool",p1_t1:"Vollständige Karte + Scoring + Standard-Pool + Analytics",p1_t2:"+ Investor Advertising + Roadshow + Deal Tracking",p1_t3:"Full Service + SPV + Financial Model Review + Priorität",p1_tr:"Trigger: Endgültige Vereinbarungen unterzeichnet / Gegenleistung erhalten",
+p1_ob:"Onboarding & Schritte vor der Unterzeichnung",onb_title:"Onboarding Schritt für Schritt",p1_s1:"<strong>NDA unterzeichnen</strong> — obligatorischer erster Schritt",p1_s2:"<strong>Cooperation Agreement unterzeichnen</strong> — Hauptvertrag mit AITA WORLD, S.L.",p1_s3:"<strong>Free Listing aktivieren</strong> — bis zu 2 Projekte kostenlos",ct_title:"Vertragsbedingungen",k_term:"Laufzeit:",p1_term:"12 Monate, automatische Verlängerung",k_nc:"Non-Circumvention:",p1_nc:"24 Monate nach letzter Einführung",k_ex:"Exklusivität:",p1_ex:"Erst nach LOI-Unterzeichnung mit AITA-Investor",k_lc:"Haftungsobergrenze:",p1_lc:"Gebühren der letzten 6 Monate pro spezifischem Projekt",k_eq:"Equity Option (§10):",p1_eq:"AITA kann Equity/Gewinnbeteiligung für SPV, Genehmigungen, TEO, Finanzmodellierung erhalten",k_jur:"Recht / Schiedsverfahren:",p1_jur:"Spanien / CAM Madrid",
+p1_sc:"Umsetzungsszenario (Deal Flow)",p1_d1:"<strong>Projekt einreichen</strong> — Upload → Draft-Status → AITA-Verifizierung",p1_d2:"<strong>Verifiziert → Veröffentlicht</strong> — Projekt für Investoren gelistet",p1_d3:"<strong>Matchmaking</strong> — AITA verbindet mit Investoren, EPC, Lieferanten",p1_d4:"<strong>LOI unterzeichnet</strong> → Exklusivität. CapEx (2,7%) oder Dev (5%)",p1_d5:"<strong>Due Diligence</strong> — Deal Room, SPV, Finanzmodell, EPC-Ausschreibung",p1_d6:"<strong>Abschluss</strong> → Erfolgsgebühr innerhalb von 10 Werktagen",p1_cl:"Stufenklassifizierung",p1_capex:"RTB erreicht, Genehmigungen + Netz + Grundstück gesichert, FID, EPC in Ausschreibung → 2,7%",p1_dev:"Pre-RTB, Genehmigungen in Bearbeitung, kein FID, RTB 12+ Monate → 5%",p1_disp_k:"Stufenstreit:",p1_disp_v:"Developer deklariert; AITA kann gemäß §8.5 anfechten",
+p2_l:"Profil 2 / 10",p2_sd:"Demand-Side-Akteur — Zugang zu verifizierten Projekten für Portfolioaufbau",p2_r:"Demand-Side · Vertragspartner: AITA WORLD, S.L.",p2_cn:"Investor Services Agreement — ISA (EN / UA / ES)",p2_d:"Zugang zu verifizierten Projekten. 4 Servicepakete: Matching, Advisory Retainer, Co-Investment, Compliance Screening.",p2_f1:"Pkg A — Matching Fee",p2_f2:"Pkg B — /Monat Retainer",p2_f3:"Pkg C — Mgmt Fee",p2_f4:"Pkg D — /Projekt Screening",p2_tr:"Trigger: Bindende Docs / Kapitaltransfer / Retainer / Screening-Lieferung",
+p2_ob:"Onboarding & Schritte vor der Unterzeichnung",p2_s1:"<strong>NDA unterzeichnen</strong>",p2_s2:"<strong>ISA unterzeichnen</strong> — Investor Services Agreement",p2_s3:"<strong>Paket wählen</strong> — A / B / C / D",p2_s4:"<strong>Profilaktivierung</strong> auf AITA Platform",p2_term:"12 Monate, automatische Verlängerung",p2_nc:"12 Monate nach letztem Kontakt",p2_nd:"ISA-Gebühren werden nicht mit Cooperation-Agreement-Gebühren gestapelt",p2_jur:"Spanien / CAM Madrid",
+p2_sc:"Umsetzungsszenario (Investment Flow)",p2_d1:"<strong>ISA-Paket wählen</strong> — Serviceumfang & Gebührenmodell",p2_d2:"<strong>Projektentdeckung</strong> — Filterung nach Phase, Geographie, Ticketgröße",p2_d3:"<strong>Baseline Audit</strong> — Datenraum, Rechtsstatus, technische & finanzielle Übersicht",p2_d4:"<strong>Deal Tracking</strong> — LOI → Term Sheet → DD → Abschluss",p2_d5:"<strong>Rechtskoordination</strong> — AITA koordiniert juristischen Workflow",p2_d6:"<strong>Abschluss</strong> → Fee-Event: 1,5% Pkg A / 1% Pkg B / 10% Pkg C",p2_pkg:"Paketdetails",p2_pa:"1,5% × Investitionsbetrag (frühester Zeitpunkt: bindende Docs ODER 1. Kapitaltransfer)",p2_pb:"€4K/Monat (20 Std.) + 1% Abschluss + 0,4% Brutto-Plattform-Txn",p2_pc:"10% Management Fee per Term Sheet (kein Abschluss = keine Gebühr)",p2_pd:"$15/Projekt — AML/KYC + Sanktionen + Bank-Readiness",
+p34_l:"Profile 3–4",p34_t:"EPC Partner & Deal Delivery Team",p3_r:"Service-Side · Vertragspartner: AITA WORLD, S.L.",p3_cn:"Partnership Agreement (EPC Partners)",p3_d:"EPC-Auftragnehmer erhalten Leads, Ausschreibungen und Zugang zum Equipment-Marketplace. Umsatzbeteiligung nach Vertikalen.",p3_f1:"Lead in Vertical",p3_f2:"Lead außerhalb",p3_f3:"EPC Works Margin",p3_f4:"Eigenprojekt-Gebühr",p3_tr:"Trigger: Zahlung bestätigt / bindende Vereinbarung",p3_ob:"Onboarding & Schritte vor der Unterzeichnung",p3_s1:"<strong>NDA unterzeichnen</strong>",p3_s2:"<strong>Partnership Agreement unterzeichnen</strong>",p3_s3:"<strong>Partner-Profil aktivieren</strong> + Partner Dashboard",p3_term:"12 Monate, automatische Verlängerung",p3_ck:"Bedingungsänderungen:",p3_cv:"AITA: 50-Tage-Frist",p3_lp:"90-Tage Lead-Schutzfenster",p3_ob2:"+9% Works / +4% Equipment-Normen",p3_jur:"Spanien / CAM Madrid",p3_sc:"Umsetzungsszenario",p3_d1:"<strong>Lead-Verteilung</strong> — AITA weist Leads nach Fähigkeit, Geographie, Vertikale zu",p3_d2:"<strong>Equipment Marketplace</strong> — Gerätelisting (Solar, BESS, Industrie)",p3_d3:"<strong>Works / EPC-Verkauf</strong> — AITA verkauft; 50/50 Gewinnaufteilung",p3_d4:"<strong>Beschaffung</strong> — Multi-Vendor-Ausschreibung (min. 3), Open-Book",p3_d5:"<strong>Abrechnung</strong> — monatliche Auszüge, Provisions-Tracker",
+p4_r:"Intern · Vertragspartner: AITA WORLD, S.L.",p4_cn:"Deal Delivery Team Agreement (EN / UA)",p4_d:"Tier-1-Anbieter (Finanz, Recht, Technik) unterstützen Projekte. 30% Team Pool vom Deal-Gewinn.",p4_f1:"Team Profit Pool",p4_f2:"AITA Retained",p4_tr:"Trigger: Gewinn realisiert — kein Abschluss = keine Zahlung",p4_ob:"Onboarding & Schritte vor der Unterzeichnung",p4_s1:"<strong>Nominierung</strong> durch AITA-Management",p4_s2:"<strong>NDA + Team Agreement</strong>",p4_s3:"<strong>Deal-Zuweisung</strong> über AITA Platform",p4_term:"Pro Deal / Projekt",p4_nc:"5 Jahre nach Teamaustritt",p4_br:"Sofortige Kündigung + Verlust ausstehender Zahlungen",p4_ag:"Alle Verpflichtungen über Gründer/CEO-Genehmigung",p4_do:"Off-Platform = keine bindenden Verpflichtungen",p4_sc:"Umsetzungsszenario",p4_d1:"<strong>Deal-Strukturierung</strong> — Deal Room: Verhandlungen, Agenda, Verträge",p4_d2:"<strong>SPV & Finanzen</strong> — SPV, Finanzmodell, PPA, Ausschreibung",p4_d3:"<strong>Genehmigungen & Engineering</strong> — TEO, Machbarkeit",p4_d4:"<strong>Beschaffung</strong> — Open-Book, Multi-Vendor (min. 3)",p4_d5:"<strong>Abschluss</strong> — Settlement-Wasserfall, Evidence Ledger",
+p56_l:"Profile 5–6",p56_t:"Project Lead & Sales Agent",p5_r:"Intern · Vertragspartner: AITA WORLD, S.L.",p5_cn:"Deal Execution Agreement — Project Lead (EN / UA)",p5_d:"Interner Deal-Leiter End-to-End. 20% Profit of the Deal + 30% Team Pool Beteiligung.",p5_f1:"Lead Success Fee",p5_f2:"Team Pool (pro-rata)",p5_tr:"Trigger: DoD + Gewinn realisiert + Digital-Only-Validierung",p5_ob:"Onboarding & Schritte vor der Unterzeichnung",p5_s1:"<strong>AITA-Nominierung</strong> — Lead kann sich nicht selbst zuweisen",p5_s2:"<strong>Deal Execution Agreement unterzeichnen</strong>",p5_s3:"<strong>Alle Aktivitäten über AITA Platform</strong>",p5_term:"Pro Deal, bis Abschluss oder Kündigung",p5_nc:"5 Jahre (Verstoß = Verwirkung + Schadenersatz)",p5_res:"Bis 10% einbehalten für 90–180 Tage",p5_adv:"Min. 45 Min./Tag, Antwort in 4 Geschäftsstunden",p5_next:"Erfolgreicher Lead → Priorität für nächsten Deal",p5_sc:"Umsetzungsszenario",p5_d1:"<strong>Deal-Leitung</strong> — Agenda, Zeitpläne, Koordination",p5_d2:"<strong>Teammanagement</strong> — Delivery-Team-Aufgaben",p5_d3:"<strong>Verhandlung</strong> — Developer, Investor, EPC, Recht",p5_d4:"<strong>Dokumentation</strong> — Term Sheets, SPV, EPC-Verträge, Finanzmodelle",p5_d5:"<strong>Risiko & Abschluss</strong> — Eskalation, Geldflüsse, Evidence Ledger",
+p6_r:"Extern · Vertragspartner: AITA WORLD, S.L.",p6_cn:"Agent Agreement — Sales Agent (EN / UA)",p6_d:"Findet B2B-Käufer, vereinbart Client Price ≥ Strike Price. Progressive Provision. AITA immer 20%.",p6_note:"AITA: <strong style=\"color:#fff\">20% der Marge</strong> (immer). Recruiter: 50→35→20%.",p6_tr:"Trigger: Bestätigte Transaktion",p6_ob:"Onboarding & Schritte vor der Unterzeichnung",p6_s1:"<strong>Rekrutierung</strong> — über Recruiter oder AITA",p6_s2:"<strong>Agent Agreement unterzeichnen</strong>",p6_s3:"<strong>Telegram-Bot-Zugang</strong> und Katalog",p6_s4:"<strong>Start Level 1</strong> — Auto-Upgrade nach Umsatz",p6_term:"1 Jahr, automatische Verlängerung",p6_ac:"12 Monate (Verstoß = Verwirkung + Strafe)",p6_ex:"Nicht exklusiv; AITA-Waren — nur über AITA",p6_lr:"Umsatz unter Schwelle für 3 aufeinanderfolgende Monate",p6_sc:"Umsetzungsszenario (Transaktionsfluss)",p6_d1:"<strong>B2B-Käufer identifizieren</strong> aus AITA-Katalog",p6_d2:"<strong>Anfrage an AITA</strong> über Telegram-Bot",p6_d3:"<strong>AITA → Strike Price</strong> + Lieferbedingungen",p6_d4:"<strong>Agent → Client Price</strong> (≥ Strike) → Bestätigung",p6_d5:"<strong>AITA schließt ab</strong> — Rechnung, Logistik, Garantie",p6_d6:"<strong>Bestätigte Transaktion</strong> → automatische Auszahlung",
+p78_l:"Profile 7–8",p78_t:"Recruiter & Marketing Client",p7_r:"Extern · Vertragspartner: AITA WORLD, S.L.",p7_cn:"Partner Agreement — Recruiter (EN / UA)",p7_d:"Baut Agentennetzwerk auf → passives Einkommen aus jeder Transaktion jedes Agenten. Doppelrolle: kann auch Agent sein.",p7_f1:"Max. Anteil (L1 Agenten)",p7_f2:"Max. Anteil (L2)",p7_f3:"Max. Anteil (L3)",p7_f4:"AITA — immer",p7_tr:"Trigger: Bestätigte Transaktion des Agenten im Netzwerk",p7_ob:"Onboarding & Schritte vor der Unterzeichnung",p7_s1:"<strong>Partner Agreement unterzeichnen</strong> (Recruiter)",p7_s2:"<strong>3 Agenten aktivieren</strong> → Team Builder Status",p7_s3:"<strong>Network Dashboard</strong> — Netzwerkverwaltung",p7_term:"1 Jahr, automatische Verlängerung",p7_ap:"Abwerbeverbot für Agenten zu Wettbewerbern",p7_cap:"Keine Begrenzung",p7_dual:"Kann gleichzeitig Sales Agent sein",p7_sc:"Szenario (Passives Einkommen)",p7_d1:"<strong>Agenten rekrutieren</strong> — Einladungslinks, Schulung",p7_d2:"<strong>Agenten verkaufen</strong> → passives Einkommen",p7_d3:"<strong>Automatische Berechnung</strong> — pro Agent pro Deal, monatliche Abrechnung",p7_d4:"<strong>Skalierung</strong> — Top-Agenten → Sub-Recruiter",p7_ex_k:"Beispiel:",p7_ex_v:"10 Agenten × €20K/Monat → ≈ €5.265/Monat passives Einkommen",
+p8_r:"Extern · Vertragspartner: AITA WORLD, S.L.",p8_cn:"Marketing Services Agreement + Service Order (Annex)",p8_d:"Pool-Beitrag → Teilnahme an eingehender Lead-Verteilung gemäß Allocation Policy.",p8_f1:"Pool-Beitrag",p8_f2:"Success Fee (opt.)",p8_tr:"Trigger: Pool-Zahlung / abgeschlossener Deal",p8_ob:"Onboarding & Schritte vor der Unterzeichnung",p8_s1:"<strong>Marketing Services Agreement unterzeichnen</strong>",p8_s2:"<strong>Service Order (Annex)</strong> — Markt, Budget, Kampagnenzeitraum",p8_term:"Min. 3 Monate, automatische Verlängerung",p8_mk:"Modell:",p8_mv:"Pool-Modell + Allocation Policy",p8_ff:"disable_landing_pages — LaaS veraltet",p8_sc:"Szenario (Marketing Funnel)",p8_d1:"<strong>Pool-Beitrag zahlen</strong> → aktiver Status",p8_d2:"<strong>AITA Kampagnen</strong> — Google / Facebook / Instagram",p8_d3:"<strong>Lead-Zuweisung</strong> — gemäß Allocation Policy",p8_d4:"<strong>Kunde schließt Deal</strong>",p8_d5:"<strong>Success Fee 1,5%</strong> (optional)",
+v_l:"Profile 9–10",v_t:"Vendors & Ausrüstung",v_d:"Lieferkette über die Plattform: vom Katalog bis zur strategischen Partnerschaft",v1_b:"L1 — Vendor Access Agreement",v1_t:"Katalog & Spot-Bestellungen",v1_d:"Listing kostenlos. Provision bei Settlement. Vendor Rating → Tier (3–8%), Routing-Priorität.",v1_det:"Vertragsdetails",v1_nc:"24 Monate (AITA Leads + Registrierte Nutzer)",v1_ci:"Wesentlicher Verstoß → sofortige Kündigung",v1_pay:"Alle Bestellungen nur über AITA Platform (§12)",v2_b:"L2 — Supply Framework Agreement",v2_t:"PO + Aggregation + SLA",v2_d:"PO/Call-off Workflow. Auto-Tracking. SLA Fast-Track. Settlement + Auszahlung.",v3_b:"L3 — Strategic Vendor Program",v3_t:"Vendor Program Modules",v3_d:"Nur per RTB Gate + unterzeichnetem Annex. Kein Gate = keine Verpflichtungen (§6–7).",p10_cn:"Equipment Supply Framework Agreement",p10_d:"AITA als Verkäufer/Lieferant. Rahmenvertrag + Annexe pro Lieferung. Marge im Preis enthalten.",p10_f1:"Im Preis enthalten",p10_f2:"Engineering-Besuch",
+w_l:"§8 — Abrechnungspolitik",w_t:"Wasserfall: Profit of the Deal",w_h1:"Reserve",w_p1:"Bis 10% der Project-Lead-Auszahlung einbehalten für 90–180 Tage (Liefernachweis).",w_h2:"Anti-Double",w_p2:"Ein Service = eine Gebühr. Verschiedene Vertragsparteien können am gleichen Deal verdienen.",w_h3:"Digital-Only",w_p3:"Nicht in AITA = 'nicht verifizierbar' → wird möglicherweise nicht bezahlt.",w_h4:"Limit für Privatpersonen",w_p4:"Max. 2 Auszahlungen ohne BUSINESS_VERIFIED → auto upgrade_to_business_required.",
+r_l:"§3 + §7 — Billing Events & Revenue",r_t:"Revenue Matrix",th_code:"Code",th_prof:"Profil",th_rate:"Rate",th_trigger:"Trigger",th_contract:"Vertrag",rv1:"project_count ≤ 2",rv2r:"Fix / Abonnement",rv2:"3. Projekt / erweitert",rv_mktg:"Beitrag / abgeschlossener Deal",
+t_l:"§9 — Token-Ready",t_t:"Token-Ready-Architektur",t_d:"Architektur bereit zur Konvertierung — ohne Token-Ausgabe",t_h1:"Phase 0 — Credits (2026)",t_p1:"Interne Einheit. Credits für verifizierte Aktionen → Rabatte, Priorität, Aufgabenzuweisung. Kein Finanzinstrument.",t_h2:"Phase 1 — Token Wrapper",t_p2:"Credits in Utility Token auf Blockchain verpackt. Keine Wertpapiere. Erfordert juristische Expertise.",t_h3:"Phase 2 — Utility Token",t_p3:"Volle Utilität: Governance, Liquidität, Partnerprogramme. Sekundärmarkt regulierungsabhängig.",t_h4:"Kompatibilitätsprinzip",t_p4:"PayWithFiat() oder BuyCreditsThenPay() — Wrapper über dieselben 30 Abrechnungscodes. Codes ändern sich nicht.",
+footer:"AITA WORLD, S.L. · Ökosystem-Monetarisierung v3.0 · Vertraulich",footer2:"10 Profile · 4 Ebenen · 31 Einnahmequellen · 30 Abrechnungscodes · 10 Verträge",
+nav_overview:"Überblick",nav_arch:"Architektur",nav_p1:"Developer",nav_p2:"Investor",nav_p34:"EPC & DDT",nav_p56:"Lead & Agent",nav_p78:"Recruiter & Mktg",nav_v:"Vendors",nav_w:"Wasserfall",nav_r:"Revenue",nav_t:"Token"
+},
+ua:{
+hero_t:"Моделі<br>монетизації",hero_s:"Єдина система монетизації екосистеми AITA: <strong>4 шари</strong>, <strong>10 профілів</strong>, <strong>31 джерело доходу</strong>, <strong>30 білінг-кодів</strong>. Детальні контракти, сценарії реалізації та етапи до підписання.",hero_m:"Corp OS · Мастер-документ v3.0 · Квітень 2026 · Конфіденційно",scroll:"Scroll",
+a_l:"§1 — Каркас монетизації",a_t:"4 шари в одній системі",a_d:"Єдиний контур: контакти → проєкти → документи → статуси → угоди → платежі → доказова база",
+la_b:"A — Free Core",la_t:"Вхід без тертя",la_d:"Безкоштовна зона для всіх нових учасників екосистеми.",la_1:"Особистий профіль та workspace",la_2:"CRM та чат",la_3:"2 проєкти безкоштовно (Developer)",la_4:"Базова data room",
+lb_b:"B — SaaS",lb_t:"Підписки та пакети",lb_d:"Комерційні пакети для розширеного доступу до платформи.",lb_1:"Developer: Commercial Packages (з 3-го проєкту)",lb_2:"Investor: ISA Packages A / B / C / D",lb_3:"Pre-Sale Access: €500 тільки за запрошенням",
+lc_b:"C — Transactional",lc_t:"Основна монетизація",lc_d:"Success fees, revenue share та комісії від угод.",lc_1:"Developer: 2.7% CapEx / 5% Dev Stage",lc_2:"Investor ISA: 1.5% + retainer",lc_3:"Partner: 30–50% profit share",lc_4:"Vendor: 3–8% platform fee",
+ld_b:"D — Internal",ld_t:"Corp OS — від результату",ld_d:"Внутрішня система розподілу прибутку від угод.",ld_1:"AITA Retained: 50% Profit of the Deal",ld_2:"Team Profit Pool: 30% (самоврядний)",ld_3:"Project Lead: 20% + участь у pool",ld_4:"Digital-Only: немає в AITA = невалідно",
+p1_l:"Профіль 1 / 10",p1_sd:"Supply-side актор — розміщує енергетичні проєкти на платформі для залучення інвесторів",p1_r:"Supply-side · Контрагент: AITA WORLD, S.L.",p1_cn:"Cooperation Agreement (EN / UA)",p1_d:"Розміщує проєкти PV, BESS, hybrid, C&I, grid-scale. Безкоштовно до 2 проєктів, далі — комерційні пакети + success fee при закритті угоди.",p1_f1:"Success Fee — CapEx Stage",p1_f2:"Success Fee — Dev Stage",p1_tf:"2 проєкти: basic card + 10 docs + обмежений pool",p1_t1:"Повна картка + scoring + стандартний pool + analytics",p1_t2:"+ Investor Advertising + Roadshow + Deal Tracking",p1_t3:"Full Service + SPV + Financial Model Review + Пріоритет",p1_tr:"Тригер: Definitive agreements signed / consideration received",
+p1_ob:"Онбординг та етапи до підписання",onb_title:"Покроковий онбординг",p1_s1:"<strong>Підписання NDA</strong> — обов'язковий перший крок",p1_s2:"<strong>Підписання Cooperation Agreement</strong> — основний договір з AITA WORLD, S.L.",p1_s3:"<strong>Активація Free Listing</strong> — до 2 проєктів безкоштовно",ct_title:"Умови контракту",k_term:"Термін:",p1_term:"12 місяців, авто-продовження",k_nc:"Non-circumvention:",p1_nc:"24 місяці після останнього введення",k_ex:"Ексклюзивність:",p1_ex:"Тільки після підписання LOI з інвестором AITA",k_lc:"Ліміт відповідальності:",p1_lc:"Fees за останні 6 міс. по конкретному проєкту",k_eq:"Equity Option (§10):",p1_eq:"AITA може отримати equity/profit share за SPV, дозволи, TEO, фін. моделювання",k_jur:"Право / арбітраж:",p1_jur:"Іспанія / CAM Madrid",
+p1_sc:"Сценарій реалізації (Deal Flow)",p1_d1:"<strong>Submit Project</strong> — завантаження → статус Draft → верифікація AITA",p1_d2:"<strong>Verified → Published</strong> — проєкт публікується для інвесторів",p1_d3:"<strong>Matchmaking</strong> — AITA з'єднує з інвесторами, EPC, постачальниками",p1_d4:"<strong>LOI підписаний</strong> → ексклюзивність. CapEx (2.7%) або Dev (5%)",p1_d5:"<strong>Due Diligence</strong> — Deal Room, SPV, фінансова модель, EPC тендер",p1_d6:"<strong>Closing</strong> → Success Fee оплата протягом 10 робочих днів",p1_cl:"Класифікація стадій",p1_capex:"RTB досягнуто, permits + grid + land secured, FID, EPC в тендері → 2.7%",p1_dev:"Pre-RTB, permits in progress, no FID, RTB 12+ міс. → 5%",p1_disp_k:"Спір по стадії:",p1_disp_v:"Developer декларує; AITA може оскаржити по §8.5",
+p2_l:"Профіль 2 / 10",p2_sd:"Demand-side актор — доступ до верифікованих проєктів для формування портфеля",p2_r:"Demand-side · Контрагент: AITA WORLD, S.L.",p2_cn:"Investor Services Agreement — ISA (EN / UA / ES)",p2_d:"Доступ до верифікованих проєктів. 4 пакети послуг: matching, advisory retainer, co-investment, compliance screening.",p2_f1:"Pkg A — Matching Fee",p2_f2:"Pkg B — /міс retainer",p2_f3:"Pkg C — Mgmt Fee",p2_f4:"Pkg D — /проєкт screening",p2_tr:"Тригер: Binding docs / capital transfer / retainer / screening delivery",
+p2_ob:"Онбординг та етапи до підписання",p2_s1:"<strong>Підписання NDA</strong>",p2_s2:"<strong>Підписання ISA</strong> — Investor Services Agreement",p2_s3:"<strong>Вибір пакету</strong> — A / B / C / D",p2_s4:"<strong>Активація профілю</strong> на AITA Platform",p2_term:"12 місяців, авто-продовження",p2_nc:"12 місяців після останнього контакту",p2_nd:"ISA fees не стакуються з Cooperation Agreement fees",p2_jur:"Іспанія / CAM Madrid",
+p2_sc:"Сценарій реалізації (Investment Flow)",p2_d1:"<strong>Вибір пакету ISA</strong> — обсяг сервісів та fee-модель",p2_d2:"<strong>Project Discovery</strong> — фільтрація по стадії, географії, ticket size",p2_d3:"<strong>Baseline Audit</strong> — data room, legal status, технічний та фінансовий огляд",p2_d4:"<strong>Deal Tracking</strong> — LOI → Term Sheet → DD → Closing",p2_d5:"<strong>Legal Coordination</strong> — AITA координує legal workflow",p2_d6:"<strong>Closing</strong> → fee event: 1.5% Pkg A / 1% Pkg B / 10% Pkg C",p2_pkg:"Деталі пакетів",p2_pa:"1.5% × Investment Amount (earliest of binding docs OR 1st capital transfer)",p2_pb:"€4K/міс (20 годин) + 1% closing + 0.4% gross platform txn",p2_pc:"10% management fee per Term Sheet (no closing = no fee)",p2_pd:"$15/проєкт — AML/KYC + sanctions + bank readiness",
+p34_l:"Профілі 3–4",p34_t:"EPC Partner & Deal Delivery Team",p3_r:"Service-side · Контрагент: AITA WORLD, S.L.",p3_cn:"Partnership Agreement (EPC Partners)",p3_d:"EPC-підрядники отримують ліди, тендери, доступ до маркетплейсу обладнання. Revenue share по вертикалях.",p3_f1:"Lead In Vertical",p3_f2:"Lead Outside",p3_f3:"EPC Works Margin",p3_f4:"Own Project Fee",p3_tr:"Тригер: Payment confirmed / binding deal agreement",p3_ob:"Онбординг та етапи до підписання",p3_s1:"<strong>Підписання NDA</strong>",p3_s2:"<strong>Підписання Partnership Agreement</strong>",p3_s3:"<strong>Активація Partner Profile</strong> + Partner Dashboard",p3_term:"12 місяців, авто-продовження",p3_ck:"Зміна умов:",p3_cv:"AITA: 50-денне повідомлення",p3_lp:"90-денне вікно захисту ліда",p3_ob2:"+9% works / +4% equipment норми",p3_jur:"Іспанія / CAM Madrid",p3_sc:"Сценарій реалізації",p3_d1:"<strong>Розподіл лідів</strong> — AITA призначає за capability, географією, вертикаллю",p3_d2:"<strong>Equipment Marketplace</strong> — лістинг обладнання (solar, BESS, industrial)",p3_d3:"<strong>Works / EPC Sales</strong> — AITA продає; 50/50 profit split",p3_d4:"<strong>Procurement</strong> — multi-vendor тендер (min 3), open-book",p3_d5:"<strong>Settlement</strong> — щомісячні виписки, tracker комісій",
+p4_r:"Internal · Контрагент: AITA WORLD, S.L.",p4_cn:"Deal Delivery Team Agreement (EN / UA)",p4_d:"Tier-1 провайдери (фінансові, юридичні, технічні) супроводжують проєкти. 30% Team Pool від прибутку угоди.",p4_f1:"Team Profit Pool",p4_f2:"AITA Retained",p4_tr:"Тригер: Profit realized — no closing = no payment",p4_ob:"Онбординг та етапи до підписання",p4_s1:"<strong>Номінація</strong> від AITA management",p4_s2:"<strong>NDA + Team Agreement</strong>",p4_s3:"<strong>Призначення на угоди</strong> через AITA Platform",p4_term:"Per deal / project",p4_nc:"5 років після виходу з команди",p4_br:"Негайне припинення + втрата очікуваних платежів",p4_ag:"Всі зобов'язання через Founder/CEO approval",p4_do:"Off-platform = не створює зобов'язань",p4_sc:"Сценарій реалізації",p4_d1:"<strong>Deal Structuring</strong> — Deal Room: переговори, agenda, contracts",p4_d2:"<strong>SPV & Finance</strong> — SPV, фінансова модель, PPA, тендеринг",p4_d3:"<strong>Permitting & Engineering</strong> — TEO, feasibility",p4_d4:"<strong>Procurement</strong> — open-book, multi-vendor (min 3)",p4_d5:"<strong>Closing</strong> — settlement waterfall, Evidence Ledger",
+p56_l:"Профілі 5–6",p56_t:"Project Lead & Sales Agent",p5_r:"Internal · Контрагент: AITA WORLD, S.L.",p5_cn:"Deal Execution Agreement — Project Lead (EN / UA)",p5_d:"Внутрішній лідер кейсу end-to-end. 20% Profit of the Deal + участь у 30% Team Pool.",p5_f1:"Lead Success Fee",p5_f2:"Team Pool (pro-rata)",p5_tr:"Тригер: DoD + Profit realized + Digital-Only validation",p5_ob:"Онбординг та етапи до підписання",p5_s1:"<strong>Номінація AITA</strong> — Lead не може призначити себе сам",p5_s2:"<strong>Підписання Deal Execution Agreement</strong>",p5_s3:"<strong>Вся активність — через AITA Platform</strong>",p5_term:"Per deal, до closing або termination",p5_nc:"5 років (breach = forfeiture + damages)",p5_res:"До 10% утримується 90–180 днів",p5_adv:"Min 45 хв/день, response в 4 бізнес-години",p5_next:"Успішний Lead → пріоритет на наступну угоду",p5_sc:"Сценарій реалізації",p5_d1:"<strong>Deal Leadership</strong> — agenda, timelines, координація",p5_d2:"<strong>Team Management</strong> — задачі Delivery Team",p5_d3:"<strong>Negotiation</strong> — developer, investor, EPC, legal",p5_d4:"<strong>Documentation</strong> — term sheets, SPV, EPC contracts, fin. models",p5_d5:"<strong>Risk & Closing</strong> — escalation, fund flows, Evidence Ledger",
+p6_r:"External · Контрагент: AITA WORLD, S.L.",p6_cn:"Agent Agreement — Sales Agent (EN / UA)",p6_d:"Знаходить B2B-покупців, узгоджує Client Price ≥ Strike Price. Прогресивна комісія. AITA завжди 20%.",p6_note:"AITA: <strong style=\"color:#fff\">20% маржі</strong> (завжди). Рекрутер: 50→35→20%.",p6_tr:"Тригер: Confirmed Transaction",p6_ob:"Онбординг та етапи до підписання",p6_s1:"<strong>Рекрутинг</strong> — через Recruiter або AITA",p6_s2:"<strong>Підписання Agent Agreement</strong>",p6_s3:"<strong>Доступ до Telegram-бота</strong> та каталогу",p6_s4:"<strong>Start Level 1</strong> — автоапгрейд за оборотом",p6_term:"1 рік, авто-продовження",p6_ac:"12 міс. (breach = forfeiture + penalty)",p6_ex:"Non-exclusive; AITA goods — тільки через AITA",p6_lr:"Оборот нижче порогу 3 міс. поспіль",p6_sc:"Сценарій реалізації (Transaction Flow)",p6_d1:"<strong>Ідентифікація B2B-покупця</strong> з каталогу AITA",p6_d2:"<strong>Запит в AITA</strong> через Telegram-бот",p6_d3:"<strong>AITA → Strike Price</strong> + умови доставки",p6_d4:"<strong>Agent → Client Price</strong> (≥ Strike) → підтвердження",p6_d5:"<strong>AITA closes</strong> — invoice, logistics, warranty",p6_d6:"<strong>Confirmed Transaction</strong> → auto payout",
+p78_l:"Профілі 7–8",p78_t:"Recruiter & Marketing Client",p7_r:"External · Контрагент: AITA WORLD, S.L.",p7_cn:"Partner Agreement — Recruiter (EN / UA)",p7_d:"Будує агентську мережу → пасивний дохід від кожної транзакції кожного агента. Dual role: може бути і агентом.",p7_f1:"Max share (L1 agents)",p7_f2:"Max share (L2)",p7_f3:"Max share (L3)",p7_f4:"AITA — завжди",p7_tr:"Тригер: Confirmed Transaction агента в мережі",p7_ob:"Онбординг та етапи до підписання",p7_s1:"<strong>Підписання Partner Agreement</strong> (Recruiter)",p7_s2:"<strong>Активація 3 агентів</strong> → Team Builder status",p7_s3:"<strong>Network Dashboard</strong> — управління мережею",p7_term:"1 рік, авто-продовження",p7_ap:"Заборона переманювання агентів на конкурентів",p7_cap:"Без обмежень",p7_dual:"Може бути Sales Agent одночасно",p7_sc:"Сценарій (Passive Income)",p7_d1:"<strong>Рекрутування агентів</strong> — invite links, training",p7_d2:"<strong>Агенти продають</strong> → passive income",p7_d3:"<strong>Автоматичний розрахунок</strong> — per agent per deal, monthly settlement",p7_d4:"<strong>Масштабування</strong> — top agents → sub-recruiters",p7_ex_k:"Приклад:",p7_ex_v:"10 агентів × €20K/міс → ≈ €5 265/міс passive income",
+p8_r:"External · Контрагент: AITA WORLD, S.L.",p8_cn:"Marketing Services Agreement + Service Order (Annex)",p8_d:"Пайовий внесок в Marketing Pool → участь у розподілі вхідних лідів за Allocation Policy.",p8_f1:"Пайовий внесок",p8_f2:"Success Fee (опц.)",p8_tr:"Тригер: Оплата внеску / closed deal",p8_ob:"Онбординг та етапи до підписання",p8_s1:"<strong>Підписання Marketing Services Agreement</strong>",p8_s2:"<strong>Service Order (Annex)</strong> — market, budget, campaign period",p8_term:"Min 3 місяці, авто-продовження",p8_mk:"Модель:",p8_mv:"Pool model + Allocation Policy",p8_ff:"disable_landing_pages — LaaS застаріла",p8_sc:"Сценарій (Marketing Funnel)",p8_d1:"<strong>Оплата внеску в Pool</strong> → статус активний",p8_d2:"<strong>AITA Campaigns</strong> — Google / Facebook / Instagram",p8_d3:"<strong>Lead Allocation</strong> — за Allocation Policy",p8_d4:"<strong>Client closes deal</strong>",p8_d5:"<strong>Success Fee 1.5%</strong> (опціонально)",
+v_l:"Профілі 9–10",v_t:"Вендори та обладнання",v_d:"Supply chain через платформу: від каталогу до стратегічного партнерства",v1_b:"L1 — Vendor Access Agreement",v1_t:"Каталог та спотові замовлення",v1_d:"Лістинг безкоштовно. Комісія при settlement. Vendor Rating → тір (3–8%), пріоритет routing.",v1_det:"Деталі контракту",v1_nc:"24 міс. (AITA Leads + Registered Users)",v1_ci:"Material breach → immediate termination",v1_pay:"Всі замовлення — тільки через AITA Platform (§12)",v2_b:"L2 — Supply Framework Agreement",v2_t:"PO + агрегація + SLA",v2_d:"PO/Call-off workflow. Auto-tracking. SLA fast-track. Settlement + payout.",v3_b:"L3 — Strategic Vendor Program",v3_t:"Vendor Program Modules",v3_d:"Тільки по RTB Gate + підписаному Annex. Без gate — немає зобов'язань (§6–7).",p10_cn:"Equipment Supply Framework Agreement",p10_d:"AITA як Seller/Supplier. Рамковий договір + Annexes на кожну поставку. Margin включено в ціну.",p10_f1:"Включено в ціну",p10_f2:"Engineering Visit",
+w_l:"§8 — Billing Policy",w_t:"Waterfall: Profit of the Deal",w_h1:"Reserve",w_p1:"До 10% виплати Project Lead утримується 90–180 днів (proof of delivery).",w_h2:"Anti-Double",w_p2:"Один сервіс = один fee. Різні контрагенти можуть заробляти на одній угоді.",w_h3:"Digital-Only",w_p3:"Не в AITA = «неверифіковано» → може не оплачуватись.",w_h4:"Ліміт для фізосіб",w_p4:"Max 2 виплати без BUSINESS_VERIFIED → авто upgrade_to_business_required.",
+r_l:"§3 + §7 — Billing Events & Revenue",r_t:"Revenue Matrix",th_code:"Код",th_prof:"Профіль",th_rate:"Ставка",th_trigger:"Тригер",th_contract:"Контракт",rv1:"project_count ≤ 2",rv2r:"Фікс / підписка",rv2:"3-й проєкт / advanced",rv_mktg:"Внесок / closed deal",
+t_l:"§9 — Token-Ready",t_t:"Token-Ready архітектура",t_d:"Архітектура готова до конвертації — без випуску токена",t_h1:"Phase 0 — Credits (2026)",t_p1:"Internal unit. Credits за verified actions → знижки, пріоритет, розподіл задач. Не фінансовий інструмент.",t_h2:"Phase 1 — Token Wrapper",t_p2:"Credits wrapped в utility token на blockchain. Не security. Потребує legal expertise.",t_h3:"Phase 2 — Utility Token",t_p3:"Full utility: governance, liquidity, partner programs. Secondary market subject to regulation.",t_h4:"Принцип сумісності",t_p4:"PayWithFiat() або BuyCreditsThenPay() — обгортка поверх тих самих 30 білінг-кодів. Коди не змінюються.",
+footer:"AITA WORLD, S.L. · Монетизація екосистеми v3.0 · Конфіденційно",footer2:"10 профілів · 4 шари · 31 джерело доходу · 30 білінг-кодів · 10 контрактів",
+nav_overview:"Огляд",nav_arch:"Архітектура",nav_p1:"Developer",nav_p2:"Investor",nav_p34:"EPC & DDT",nav_p56:"Lead & Agent",nav_p78:"Recruiter & Mktg",nav_v:"Вендори",nav_w:"Waterfall",nav_r:"Revenue",nav_t:"Token"
+}
+};
+
+function L(lang,btn){
+document.querySelectorAll('.lang-sw button').forEach(b=>b.classList.remove('on'));
+if(btn)btn.classList.add('on');
+if(lang==='ru'){document.querySelectorAll('[data-t]').forEach(el=>{if(el._orig)el.innerHTML=el._orig});document.querySelectorAll('.nd[data-nav]').forEach(el=>{if(el._origL)el.setAttribute('data-label',el._origL)});return}
+const t=T[lang];if(!t)return;
+document.querySelectorAll('[data-t]').forEach(el=>{
+if(!el._orig)el._orig=el.innerHTML;
+const k=el.getAttribute('data-t');
+if(t[k])el.innerHTML=t[k];
+});
+document.querySelectorAll('.nd[data-nav]').forEach(el=>{
+if(!el._origL)el._origL=el.getAttribute('data-label');
+const k=el.getAttribute('data-nav');
+if(t[k])el.setAttribute('data-label',t[k]);
+});
+}
+</script>
+</body>
+</html>
